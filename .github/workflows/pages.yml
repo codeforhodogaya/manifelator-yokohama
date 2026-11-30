@@ -22,6 +22,8 @@ jobs:
       - uses: actions/checkout@v6
       - name: Require Node 22 or newer
         run: node -e 'if (+process.versions.node.split(".")[0] < 22) process.exit(1)'
+      - name: Test fail-closed release record gate
+        run: node --test tests/release-gate.test.mjs
       - name: Extract candidate
         run: node scripts/build-pages.mjs
       - name: Release readiness gate

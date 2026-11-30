@@ -1,0 +1,15 @@
+(function(root){
+'use strict';
+function normalized(p){const q=structuredClone(p);delete q.comments;delete q.createdAt;delete q.updatedAt;return q;}
+function equal(a,b){return JSON.stringify(normalized(a))===JSON.stringify(normalized(b));}
+function create(policy,label,reason,startYear,M){return {id:M.uid(),policyId:policy.id,label,reason,at:M.date(),updatedAt:M.date(),startYear,baseline:structuredClone(policy),draft:structuredClone(policy),status:'trial',adoptedAt:''};}
+function comparableYear(value){return value===undefined?0:value;}
+function compare(s,M,catalog){const a=s.baseline,b=s.draft,first=M.periodTotal(a),second=M.periodTotal(b);const rows=[['政策名',a.title,b.title],['目的・解決したい課題',a.rationale,b.rationale],['政策分野',M.CATEGORIES[a.category],M.CATEGORIES[b.category]],['政策方針',M.ACTIONS[a.action],M.ACTIONS[b.action]],['対象地域',a.area,b.area],['対象者',a.target,b.target],['予算計上方法',M.SCHEDULES[a.scheduleType],M.SCHEDULES[b.scheduleType]],['成果指標',a.kpi,b.kpi],['成果確認の期限',a.deadline,b.deadline],['実施に必要な権限',a.authority,b.authority],['前提条件・リスク',a.risks,b.risks],['財源の根拠',a.fundingNote,b.fundingNote],['参考にした予算資料のページ',(a.referencePages||[]).join(', '),(b.referencePages||[]).join(', ')],['関連タグ',(a.tags||[]).join(', '),(b.tags||[]).join(', ')],['根拠URL',M.evidenceUrls(a).join('\n'),M.evidenceUrls(b).join('\n')]].map(([label,before,after])=>({label,before,after,changed:before!==after}));
+ for(const [key,label] of Object.entries(M.FUNDS))rows.push({label:label+'（計上年度ごとの財源案）',before:M.money(a.funding[key]),after:M.money(b.funding[key]),changed:a.funding[key]!==b.funding[key]});
+ const years=Array.from({length:4},(_,i)=>{const before=a.scheduleType==='undecided'?null:M.yearAmounts(a)[i],after=b.scheduleType==='undecided'?null:M.yearAmounts(b)[i],x=comparableYear(before),y=comparableYear(after);return {year:s.startYear+i,before,after,difference:x===null||y===null?null:y-x};});
+ const fundingBefore=a.scheduleType==='undecided'?null:M.fundingPeriodTotal(a),fundingAfter=b.scheduleType==='undecided'?null:M.fundingPeriodTotal(b);
+ return {rows,years,totalBefore:first,totalAfter:second,difference:first===null||second===null?null:second-first,fundingBefore,fundingAfter,fundingDifference:fundingBefore===null||fundingAfter===null?null:fundingAfter-fundingBefore,gapBefore:first===null?null:M.calc([a],catalog).total.gap,gapAfter:second===null?null:M.calc([b],catalog).total.gap,changed:!equal(a,b)};
+}
+function adoptionError(s,state){if(s.status!=='trial')return 'この試算は採用済みです。現在の政策から新しい試算を作ってください。';const p=state.policies.find(p=>p.id===s.policyId);if(!p)return '元の政策が削除されています。原案の記録は残っていますが、自動では追加しません。';if(s.startYear!==state.profile.startYear)return '任期の開始年度が変更されています。現在の年度設定で新しい試算を作ってください。';if(!equal(p,s.baseline))return '元の政策が試算開始後に変更されています。現在の政策から新しい試算を作ってください。';if(equal(s.baseline,s.draft))return '原案と修正案に変更点がありません。';return '';}
+const api={create,compare,equal,adoptionError};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.ManifelatorSimulations=api;
+})(typeof globalThis!=='undefined'?globalThis:this);

@@ -1,0 +1,54 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "mf": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "@vocab": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/budget/yk26-077803ba8c6f03/",
+      "@type": [
+        "CreativeWork",
+        "mf:BudgetProject"
+      ],
+      "name": "道路修繕事業",
+      "identifier": "yk26-077803ba8c6f03",
+      "isPartOf": {
+        "@id": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/"
+      },
+      "about": {
+        "@id": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/category/1/"
+      },
+      "spatialCoverage": {
+        "@id": "https://www.city.yokohama.lg.jp/"
+      },
+      "mf:department": "道路局",
+      "mf:fiscalYear": 2026,
+      "mf:budgetJpy": 10126000000,
+      "mf:previousBudgetJpy": 10010000000,
+      "mf:sourceRow": 9,
+      "prov:wasDerivedFrom": {
+        "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.csv"
+      },
+      "citation": [
+        {
+          "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.html"
+        },
+        {
+          "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.pdf"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.pdf#page=4"
+      },
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
+}

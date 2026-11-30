@@ -1,0 +1,21 @@
+{
+  "checked": 1184,
+  "requiredURLCount": 32,
+  "contentFailures": [],
+  "metadataOnlyFailures": [
+    {
+      "path": ".nojekyll",
+      "status": 404,
+      "reason": "Preview server does not expose dotfiles. Deployment metadata present on disk, not required by app."
+    }
+  ],
+  "oldZipStatus": 404,
+  "unknownPolicyStatus": 404,
+  "method": "Real Chrome CUA opened test-only qa.html; HEAD under /manifelator-yokohama/. Not production.",
+  "staticReferences": 4212,
+  "requiredReferences": 471,
+  "staticRequiredMissing": 0,
+  "finalManifestFiles": 1184,
+  "finalDigest": "7c7339ada6868cd37b240d0f8038b1650fdfa8964918f69709bce70b82160dff",
+  "coverage": "All same paths were HEAD-checked. Subsequent code/vocabulary content changes verified by Node tests and static reference scan; no new paths."
+}

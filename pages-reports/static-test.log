@@ -1,0 +1,16 @@
+✔ static CRUD save/reload/simulation, JSON-LD/Turtle, new and old backup restore, stopped API zero (1229.540078ms)
+✔ all maintained and legacy routes have no stopped API/entry links; import/own map and local comments remain (764.417302ms)
+✔ source preservation uses role + exact known identity, never source-property name or host replace (189.059204ms)
+✔ mapping targets and both vocabulary term anchors exist, region IDs resolve without invented policy URIs (38.804053ms)
+✔ fixed SPARQL fallback is labeled precomputed with exact 32/2 results and reproducible hashes (0.834336ms)
+✔ all missing PDF fonts/licenses and all Leaflet images are extracted unchanged (20.51914ms)
+✔ original 0.35.0 backup restores with raw source, unknown URI and stable ID (41.263673ms)
+✔ static prerelease version label can be checked without Sites or API (57.043351ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3089.669457

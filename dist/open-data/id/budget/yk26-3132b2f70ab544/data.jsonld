@@ -1,0 +1,54 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "mf": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "@vocab": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/budget/yk26-3132b2f70ab544/",
+      "@type": [
+        "CreativeWork",
+        "mf:BudgetProject"
+      ],
+      "name": "焼却灰資源化事業",
+      "identifier": "yk26-3132b2f70ab544",
+      "isPartOf": {
+        "@id": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/"
+      },
+      "about": {
+        "@id": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/category/13/"
+      },
+      "spatialCoverage": {
+        "@id": "https://www.city.yokohama.lg.jp/"
+      },
+      "mf:department": "資源循環局",
+      "mf:fiscalYear": 2026,
+      "mf:budgetJpy": 97000000,
+      "mf:previousBudgetJpy": 16000000,
+      "mf:sourceRow": 363,
+      "prov:wasDerivedFrom": {
+        "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.csv"
+      },
+      "citation": [
+        {
+          "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.html"
+        },
+        {
+          "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.pdf"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.pdf#page=54"
+      },
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
+}

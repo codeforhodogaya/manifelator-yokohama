@@ -1,0 +1,54 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "mf": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/vocab/#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "@vocab": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/id/budget/yk26-62c5376597a553/",
+      "@type": [
+        "CreativeWork",
+        "mf:BudgetProject"
+      ],
+      "name": "横浜市地震防災戦略の推進",
+      "identifier": "yk26-62c5376597a553",
+      "isPartOf": {
+        "@id": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/"
+      },
+      "about": {
+        "@id": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/id/category/2/"
+      },
+      "spatialCoverage": {
+        "@id": "https://www.city.yokohama.lg.jp/"
+      },
+      "mf:department": "総務局",
+      "mf:fiscalYear": 2026,
+      "mf:budgetJpy": 0,
+      "mf:previousBudgetJpy": 0,
+      "mf:sourceRow": 13,
+      "prov:wasDerivedFrom": {
+        "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.csv"
+      },
+      "citation": [
+        {
+          "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.html"
+        },
+        {
+          "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.pdf"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.pdf#page=4"
+      },
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
+}

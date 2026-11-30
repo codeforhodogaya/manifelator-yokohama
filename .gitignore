@@ -80,7 +80,7 @@ out
 
 # Nuxt.js build / generate output
 .nuxt
-dist
+# Manifelator dist/ is maintained source; only dist/client and dist/server are generated.
 .output
 
 # Gatsby files
@@ -147,3 +147,15 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+_site/
+pages-reports/
+node_modules/
+.env
+dist/client/
+dist/server/
+
+# Also ignore an executor-local dependency symlink.
+node_modules
+
+# pages-reports already tracked for review remain versioned; add new reports explicitly.

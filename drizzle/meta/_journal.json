@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1791165663095,
+      "tag": "0000_striped_miss_america",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1791169419623,
+      "tag": "0001_hesitant_lake",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1791169841797,
+      "tag": "0002_melted_sharon_carter",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1791217075941,
+      "tag": "0003_bitter_leper_queen",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1791638198408,
+      "tag": "0004_wandering_zeigeist",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1791954345336,
+      "tag": "0005_gigantic_multiple_man",
+      "breakpoints": true
+    }
+  ]
+}

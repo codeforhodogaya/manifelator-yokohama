@@ -1,0 +1,22 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "mf": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/vocab/#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "@vocab": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/id/categories/",
+      "@type": "skos:ConceptScheme",
+      "name": "横浜市主要事業の分野（原資料の分類）",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
+}

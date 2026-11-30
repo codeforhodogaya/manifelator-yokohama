@@ -1,0 +1,75 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>固定SPARQL例｜Manifelator YOKOHAMA-SHIGI</title><link rel="stylesheet" href="../styles.css"><header class="topbar"><a href="../#open-data">データ出力・再利用へ</a></header><main style="max-width:60rem;margin:auto;padding:1rem"><h1>固定サンプルのSPARQL例</h1><p class="note">架空サンプル32三つ組の事前計算結果です。この画面でクエリを実行していません。共通台帳や利用者の未公開政策を検索しません。案Aの実機検証・採否は12月9日までの後続工程です。</p><section class="page-panel"><h2>原案と試算案の年度額</h2><pre style="white-space:pre-wrap">PREFIX schema: &lt;https://schema.org/&gt;
+PREFIX mf: &lt;https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#&gt;
+SELECT ?proposal ?title ?year1 ?year2 WHERE { ?proposal schema:name ?title ; mf:year1Jpy ?year1 ; mf:year2Jpy ?year2 . } ORDER BY ?proposal LIMIT 20</pre><pre style="white-space:pre-wrap">{
+  &quot;head&quot;: {
+    &quot;vars&quot;: [
+      &quot;proposal&quot;,
+      &quot;title&quot;,
+      &quot;year1&quot;,
+      &quot;year2&quot;
+    ]
+  },
+  &quot;results&quot;: {
+    &quot;bindings&quot;: [
+      {
+        &quot;proposal&quot;: {
+          &quot;type&quot;: &quot;uri&quot;,
+          &quot;value&quot;: &quot;https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/&quot;
+        },
+        &quot;title&quot;: {
+          &quot;type&quot;: &quot;literal&quot;,
+          &quot;value&quot;: &quot;危険箇所を調べ、対策案を比較する（原案）&quot;,
+          &quot;datatype&quot;: &quot;http://www.w3.org/2001/XMLSchema#string&quot;
+        },
+        &quot;year1&quot;: {
+          &quot;type&quot;: &quot;literal&quot;,
+          &quot;value&quot;: &quot;100000000&quot;,
+          &quot;datatype&quot;: &quot;http://www.w3.org/2001/XMLSchema#integer&quot;
+        },
+        &quot;year2&quot;: {
+          &quot;type&quot;: &quot;literal&quot;,
+          &quot;value&quot;: &quot;100000000&quot;,
+          &quot;datatype&quot;: &quot;http://www.w3.org/2001/XMLSchema#integer&quot;
+        }
+      },
+      {
+        &quot;proposal&quot;: {
+          &quot;type&quot;: &quot;uri&quot;,
+          &quot;value&quot;: &quot;https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/&quot;
+        },
+        &quot;title&quot;: {
+          &quot;type&quot;: &quot;literal&quot;,
+          &quot;value&quot;: &quot;重点地域から段階的に進める（試算案）&quot;,
+          &quot;datatype&quot;: &quot;http://www.w3.org/2001/XMLSchema#string&quot;
+        },
+        &quot;year1&quot;: {
+          &quot;type&quot;: &quot;literal&quot;,
+          &quot;value&quot;: &quot;50000000&quot;,
+          &quot;datatype&quot;: &quot;http://www.w3.org/2001/XMLSchema#integer&quot;
+        },
+        &quot;year2&quot;: {
+          &quot;type&quot;: &quot;literal&quot;,
+          &quot;value&quot;: &quot;150000000&quot;,
+          &quot;datatype&quot;: &quot;http://www.w3.org/2001/XMLSchema#integer&quot;
+        }
+      }
+    ]
+  }
+}</pre></section><section class="page-panel"><h2>三つ組の数</h2><pre style="white-space:pre-wrap">SELECT (COUNT(*) AS ?count) WHERE { ?s ?p ?o }</pre><pre style="white-space:pre-wrap">{
+  &quot;head&quot;: {
+    &quot;vars&quot;: [
+      &quot;count&quot;
+    ]
+  },
+  &quot;results&quot;: {
+    &quot;bindings&quot;: [
+      {
+        &quot;count&quot;: {
+          &quot;type&quot;: &quot;literal&quot;,
+          &quot;value&quot;: &quot;32&quot;,
+          &quot;datatype&quot;: &quot;http://www.w3.org/2001/XMLSchema#integer&quot;
+        }
+      }
+    ]
+  }
+}</pre></section><a href="sample.ttl">入力RDF</a> / <a href="compare.rq">比較クエリ</a> / <a href="count.rq">件数クエリ</a> / <a href="compare-results.json">事前結果JSON</a> / <a href="metadata.json">版・ハッシュ</a><p><a href="../sparql-notices.txt">検索ライブラリの第三者表示</a></p></main></html>

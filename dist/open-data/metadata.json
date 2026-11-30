@@ -1,0 +1,60 @@
+{
+  "title": "Manifelator公開データ",
+  "applicationEdition": {
+    "code": "YOKOHAMA-SHIGI",
+    "label": "横浜市議会版",
+    "municipalityId": "yokohama",
+    "municipalityName": "横浜市",
+    "councilName": "横浜市議会",
+    "councilType": "city_council"
+  },
+  "version": "0.35.1-static.1",
+  "generatedAt": "2026-12-01",
+  "source": {
+    "publisher": "横浜市 財政局",
+    "title": "令和8年度予算 資料編（主要事業一覧）",
+    "fiscalYear": 2026,
+    "retrievedAt": "2026-09-17T13:05:57.251Z",
+    "url": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.csv",
+    "page": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.html",
+    "dataset": "https://data.city.yokohama.lg.jp/dataset/zaisei_r8yosan",
+    "pdf": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.pdf",
+    "sourceEncoding": "CP932",
+    "sourceUnit": "百万円",
+    "normalizedUnit": "JPY",
+    "sha256": "9d7d693bb627f95af24f0532a64d8923871ea9717075a65be677dbc87dce7adc",
+    "license": "横浜市の利用条件に従い出典表示。予算データセットはCC BY。",
+    "count": 393,
+    "notes": [
+      "主要事業一覧であり横浜市の全予算ではありません。複数会計や包含関係があるため、市の総予算として合算しません。",
+      "budget は CSV の「８年度予算額」列。withSupplement は「８年度予算額（補正額含む）」列。全ての最新補正を累積した現在額とみなしません。",
+      "公式の百万円表示を円に換算。原資料の丸めにより公式増減と差額が一致しない場合があります。",
+      "IDはアプリ独自IDであり、市が付与した永続的な事業IDではありません。"
+    ]
+  },
+  "identifierPolicy": "2026年度の原資料から作成したアプリ独自ID。市の事業IDではない。原資料を固定し、次年度は別カタログにする。",
+  "canonicalBase": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "resources": [
+    {
+      "url": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/catalog.jsonld",
+      "sha256": "68dc4e2b13d78254ee58d65c97fda95393efe6d5f4f72ce8b8e733dfc9f4c726"
+    },
+    {
+      "url": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/catalog.ttl",
+      "sha256": "328797874974fce46eb7401dfe2c6149c1700f21622c10ad27c6c0161cac371f"
+    },
+    {
+      "url": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/projects.csv",
+      "sha256": "5bd47ad9a819af786a74459adfccbd39d261099b92bf25ce5fac1e57f2556ba9"
+    },
+    {
+      "url": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/sample.jsonld",
+      "sha256": "884f62f390a4b94bb038a39075784af7800eed98c018df36114c65dbc7d95fa9"
+    },
+    {
+      "url": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/sample.ttl",
+      "sha256": "c15c4ef795aca2336bc48cd29c776cab67b968b70b7c3ee3753fffa362a1afcd"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{"files":1184,"bytes":110438395,"issues":{"api-reference":0,"root-reference":437,"old-site-reference":2},"releaseReady":false}
+file:///workspace/scratch/5c9a8d063a34/implementation-2026-12-01/repo/scripts/build-pages.mjs:30
+if(process.argv.includes('--release'))throw Error('Release blocked: real-device, media rights, SPARQL decision and production acceptance remain. Phase1 does not authorize publication.');
+                                            ^
+
+Error: Release blocked: real-device, media rights, SPARQL decision and production acceptance remain. Phase1 does not authorize publication.
+    at file:///workspace/scratch/5c9a8d063a34/implementation-2026-12-01/repo/scripts/build-pages.mjs:30:45
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3

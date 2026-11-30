@@ -1,0 +1,101 @@
+{
+  "dateJST": "2026-12-01",
+  "version": "0.35.1-static.1",
+  "nodeVersion": "v24.22.3",
+  "dependencySource": "existing fixed dependencies reused via checkout-local ignored symlink; no fresh install",
+  "automatedTests": {
+    "command": "npm test",
+    "passed": 92,
+    "failed": 0,
+    "skipped": 0,
+    "layers": [
+      "Node unit tests",
+      "JSDOM static flow including reload, simulation, JSON-LD/Turtle and backup roundtrip",
+      "actual PDF library Type1 font and Japanese CMap consumption"
+    ]
+  },
+  "browser": {
+    "engine": "cloud Chrome",
+    "base": "http://127.0.0.1:4173/manifelator-yokohama/",
+    "login": "no sign-in performed",
+    "storage": "pre-existing preview-origin test drafts retained; new fictional phase2 policy added, no existing drafts deleted",
+    "checks": [
+      {
+        "name": "app opens under subpath",
+        "passed": true
+      },
+      {
+        "name": "fictional policy single-click save",
+        "passed": true
+      },
+      {
+        "name": "saved policy survives reload",
+        "passed": true
+      },
+      {
+        "name": "policy edit single-click save",
+        "passed": true
+      },
+      {
+        "name": "simulation created and saved; comparison shown",
+        "passed": true
+      },
+      {
+        "name": "manifest output screen opens",
+        "passed": true
+      },
+      {
+        "name": "representative region URI displays Nishi ward",
+        "passed": true
+      }
+    ],
+    "limits": [
+      "actual browser downloads and file restore not repeated; these have DOM test coverage",
+      "no browser network trace captured; zero stopped API attempts verified by instrumented DOM tests and source scan",
+      "not a physical iPhone/iPad/Android test"
+    ],
+    "automationCorrections": [
+      {
+        "issue": "simulation save button initially targeted as 政策を保存",
+        "resolution": "used actual 試算案として保存 button; succeeded",
+        "applicationFailure": false
+      }
+    ]
+  },
+  "staticLinks": {
+    "references": 4212,
+    "requiredReferenceOccurrences": 471,
+    "failures": 0
+  },
+  "httpProbe": {
+    "mode": "browser-run HEAD requests against preview subpath",
+    "checked": 1184,
+    "http200": 1183,
+    "non200": [
+      {
+        "path": ".nojekyll",
+        "status": 404
+      }
+    ],
+    "requiredUniqueAssetURLs": 32,
+    "requiredAssetFailures": 0,
+    "oldDistributionZipStatus": 404,
+    "unknownPolicyURIStatus": 404,
+    "markerLocalExists": true,
+    "markerLocalBytes": 0,
+    "markerCaveat": "Not a runtime asset; reason for preview 404 and production Pages behavior remain unverified."
+  },
+  "executorHttpScript": {
+    "command": "node scripts/verify-subpath.mjs",
+    "completed": false,
+    "reason": "ECONNREFUSED 127.0.0.1:4173 from executor; replaced by browser HTTP probe, no app failure inferred"
+  },
+  "remaining": [
+    "physical device tests",
+    "SPARQL A/B decision and Worker performance",
+    "media redistribution rights confirmation",
+    "production HTTPS and Pages .nojekyll behavior",
+    "fresh dependency installation and Actions run"
+  ],
+  "releaseReady": false
+}

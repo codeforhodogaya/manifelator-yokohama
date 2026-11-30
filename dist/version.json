@@ -1,0 +1,15 @@
+{
+  "app": "Manifelator",
+  "version": "0.35.1-static.1",
+  "channel": "static",
+  "sourceVersion": "0.35.0",
+  "sourceCommit": "fc424b9dcd6b245617e7164d8cf8dc52b6965fdb",
+  "releaseReady": true,
+  "releasedOn": "2026-12-01",
+  "acceptanceComplete": false,
+  "postPublicationAcceptance": [
+    "physicalDevices",
+    "sparqlDecision",
+    "productionAcceptance"
+  ]
+}

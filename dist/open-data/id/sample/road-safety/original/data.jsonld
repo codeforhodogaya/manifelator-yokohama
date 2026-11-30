@@ -1,0 +1,35 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "mf": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "@vocab": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/",
+      "@type": [
+        "CreativeWork",
+        "mf:PolicyProposal"
+      ],
+      "name": "危険箇所を調べ、対策案を比較する（原案）",
+      "description": "保護者・学校・道路管理者で危険箇所を確認する。費用と優先地域は未確認。",
+      "citation": {
+        "@id": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/budget/yk26-f1c7c7ad4006ea/"
+      },
+      "mf:status": "fictional_sample",
+      "mf:year1Jpy": 100000000,
+      "mf:year2Jpy": 100000000,
+      "mf:startYear": 2027,
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "mf:editionCode": "YOKOHAMA-SHIGI",
+      "mf:targetCouncilName": "横浜市議会"
+    }
+  ]
+}

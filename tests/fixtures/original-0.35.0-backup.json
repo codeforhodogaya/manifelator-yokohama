@@ -1,0 +1,93 @@
+{
+  "format": "manifelator-backup",
+  "schemaVersion": 2,
+  "datasetHash": "9d7d693bb627f95af24f0532a64d8923871ea9717075a65be677dbc87dce7adc",
+  "workspace": {
+    "schemaVersion": 2,
+    "id": "d46cfffa-3bb7-48da-9bdc-c8c3b914a515",
+    "createdAt": "2026-11-30T16:01:41.919Z",
+    "updatedAt": "2026-11-30T16:01:41.919Z",
+    "revision": 0,
+    "profile": {
+      "name": "",
+      "title": "名前未設定のマニフェスト",
+      "vision": "",
+      "startYear": 2027
+    },
+    "license": "private",
+    "outputOptions": {
+      "showBudget": true,
+      "showMap": false,
+      "visualizations": {
+        "categories": false,
+        "timeline": false,
+        "histogram": false,
+        "wordCloud": false,
+        "origin": false
+      }
+    },
+    "policies": [
+      {
+        "id": "4f296483-907a-4001-851f-053f67423bc0",
+        "officialId": null,
+        "title": "旧版バックアップ互換の架空政策",
+        "category": 4,
+        "action": "new",
+        "budget": null,
+        "scheduleType": "single",
+        "annualBudgets": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "start": 1,
+        "years": 1,
+        "area": "横浜市全域",
+        "target": "",
+        "rationale": "",
+        "tags": [],
+        "referencePages": [],
+        "geography": {
+          "districts": [],
+          "citywide": false,
+          "places": []
+        },
+        "mapInManifest": true,
+        "serviceRecordId": "",
+        "kpi": "",
+        "deadline": "",
+        "authority": "未確認",
+        "funding": {
+          "general": 0,
+          "reallocation": 0,
+          "grant": 0,
+          "reserve": 0,
+          "bond": 0
+        },
+        "fundingNote": "",
+        "risks": "",
+        "snsSource": null,
+        "documentSources": [],
+        "evidenceUrl": "",
+        "evidenceUrls": [
+          "",
+          "",
+          ""
+        ],
+        "comments": [],
+        "createdAt": "2026-11-30T16:01:41.919Z",
+        "updatedAt": "2026-11-30T16:01:41.919Z",
+        "sourceUrls": [
+          "https://manifelator-yokohama.chobery.chatgpt.site/open-data/id/budget/yk26-f1c7c7ad4006ea/",
+          "https://manifelator-yokohama.chobery.chatgpt.site/unknown"
+        ]
+      }
+    ],
+    "simulations": [],
+    "requests": [],
+    "responses": {},
+    "history": [],
+    "snapshots": []
+  }
+}

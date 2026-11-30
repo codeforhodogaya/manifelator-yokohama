@@ -1,0 +1,11 @@
+{
+  "fonts": [
+    "LiberationSans-Regular.ttf",
+    "FoxitFixed.pfb",
+    "LiberationSans-Regular.ttf"
+  ],
+  "cmaps": [
+    "UniJIS-UCS2-H.bcmap",
+    "Adobe-Japan1-UCS2.bcmap"
+  ]
+}

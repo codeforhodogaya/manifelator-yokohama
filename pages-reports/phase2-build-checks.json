@@ -1,0 +1,36 @@
+[
+  {
+    "case": "release remains blocked",
+    "pass": true,
+    "exitCode": 1,
+    "expectedFailure": true
+  },
+  {
+    "case": "package-version-mismatch",
+    "pass": true,
+    "exitCode": 1,
+    "expectedFailure": true
+  },
+  {
+    "case": "source-version-mismatch",
+    "pass": true,
+    "exitCode": 1,
+    "expectedFailure": true
+  },
+  {
+    "case": "conflict archive unchanged: .gitignore",
+    "pass": true
+  },
+  {
+    "case": "conflict archive unchanged: README.md",
+    "pass": true
+  },
+  {
+    "case": "conflict archive unchanged: docs/PAGES-HANDOFF.md",
+    "pass": true
+  },
+  {
+    "case": "conflict archive unchanged: scripts/build-pages.mjs",
+    "pass": true
+  }
+]

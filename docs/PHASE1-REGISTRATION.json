@@ -1,0 +1,59 @@
+{
+  "branch": "migration/pages-static",
+  "baseCommit": "930f4040ee6fc5ace2961938c7a0a629636b9ae0",
+  "mainModified": false,
+  "published": false,
+  "originalInventoryCount": 2172,
+  "actualArchiveFileCount": 2173,
+  "extraArchiveFile": "DELIVERY-INVENTORY.json",
+  "addedOriginalArtifactPaths": 2166,
+  "identicalExistingFiles": [
+    ".github/workflows/pages.yml",
+    "docs/MIGRATION-PLAN.md",
+    "docs/READINESS.json"
+  ],
+  "conflicts": [
+    {
+      "path": ".gitignore",
+      "candidatePath": "migration/phase1-conflicts/.gitignore",
+      "mainSha256": "dcb0fefb689cd92e1532e3e9dd30ff1d9e2a5a8d36c9878926f9716c3d389d1d",
+      "candidateSha256": "1c9c03062dcdf5831df0d24b557d724b1834ba21818a2413cf18a31fda72a9d1",
+      "diff": null
+    },
+    {
+      "path": "README.md",
+      "candidatePath": "migration/phase1-conflicts/README.md",
+      "mainSha256": "38c92d427df5d5f432491a6e177cc2fa4d8f3da145a224251715bc071f9d6cdd",
+      "candidateSha256": "2cb758a595125072f0f85a94173223da920ed47d20e93a35b25e6c12eba3cde3",
+      "diff": null
+    },
+    {
+      "path": "docs/PAGES-HANDOFF.md",
+      "candidatePath": "migration/phase1-conflicts/docs/PAGES-HANDOFF.md",
+      "mainSha256": "cbeba0692ebce88c74949efaa422c721a7ca68bde244a3f1c6ff9487a39a07f7",
+      "candidateSha256": "581ebdf18891315f7aa7cd9b2d0798bd7b87b29e949c0b9843f31fb0584472a4",
+      "diff": null
+    },
+    {
+      "path": "scripts/build-pages.mjs",
+      "candidatePath": "migration/phase1-conflicts/scripts/build-pages.mjs",
+      "mainSha256": "cef3aebbe31c1cc65ece389fdf88eaf6a5515246a7466b8361c903066076bf6f",
+      "candidateSha256": "e8d150740d057f876dcb7cc3154ca72e2c68cf57649b2aa978d298efb86b5b6a",
+      "diff": null
+    }
+  ],
+  "namedDocumentCopies": [
+    "docs/Manifelator-0.35.1-static.1-Phase1-Report.md",
+    "docs/Manifelator-Static-Decisions-2026-12-01.md"
+  ],
+  "registrationSupportFiles": [
+    "docs/PHASE1-REGISTRATION.md",
+    "docs/PHASE1-REGISTRATION.json",
+    "docs/PHASE1-CONFLICTS.patch"
+  ],
+  "expectedTotalBranchFiles": 2182,
+  "expectedNewFiles": 2175,
+  "plannedCommitCount": 1,
+  "plannedCommitMessage": "Import phase 1 artifacts without overwriting preparation kit",
+  "warning": "Root preparation files intentionally retained. In particular root scripts/build-pages.mjs is the old version guard; candidate builder is preserved under migration/phase1-conflicts/scripts/build-pages.mjs. Prior 92-test pass applies to the assembled candidate, not to this conflict-preserving root layout."
+}
