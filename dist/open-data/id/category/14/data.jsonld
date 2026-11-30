@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "mf": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "@vocab": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/category/14/",
+      "@type": "skos:Concept",
+      "skos:prefLabel": "みどり",
+      "skos:inScheme": {
+        "@id": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/categories/"
+      },
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
+}

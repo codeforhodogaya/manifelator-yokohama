@@ -1,0 +1,3 @@
+PREFIX schema: <https://schema.org/>
+PREFIX mf: <https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#>
+SELECT ?proposal ?title ?year1 ?year2 WHERE { ?proposal schema:name ?title ; mf:year1Jpy ?year1 ; mf:year2Jpy ?year2 . } ORDER BY ?proposal LIMIT 20

@@ -1,0 +1,20 @@
+{
+  "environment": "Chrome cloud browser, local HTTP subpath, no ChatGPT sign-in",
+  "actions": {
+    "sample_edit_save_single_click_reload": "passed",
+    "image_japanese_english_ocr": "passed; 防災/2027/3000万円/POLICY recognized with spaces",
+    "ocr_bulk_review_register": "passed; 1 policy added; manifest next-step shown",
+    "pdf_first_page_import": "passed; 11 candidates from existing two-page guide, first page selected",
+    "simulation_original_draft_save": "passed; original preserved, changed title compared",
+    "jsonld_download": "passed; completed download observed; semantic parse covered in DOM/Node test",
+    "backup_download_restore": "passed; 2 policies and 1 trial restored",
+    "own_map": "passed; local policies listed, OSM selector/attribution present; positioned geometry/Retina not exhaustively visually tested"
+  },
+  "notVerified": [
+    "iPhone/iPad/Android physical devices",
+    "browser Type1-specific and CMap-specific PDF rendering (Node factories tested)",
+    "full browser HAR/Worker network capture",
+    "OCR first-load timing/memory benchmark; UI call elapsed time not treated as benchmark",
+    "mobile print/share/PNG export on actual devices"
+  ]
+}

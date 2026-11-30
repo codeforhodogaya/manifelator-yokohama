@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "api-reference": 8,
+    "root-reference": 8,
+    "old-site-reference": 838
+  },
+  "candidate": {
+    "api-reference": 0,
+    "root-reference": 437,
+    "old-site-reference": 2
+  },
+  "delta": {
+    "api-reference": -8,
+    "root-reference": 429,
+    "old-site-reference": -836
+  },
+  "baselineFiles": 1134,
+  "candidateFiles": 1184,
+  "unit": "file × kind; same original regex, not unresolved runtime failures"
+}

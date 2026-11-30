@@ -1,0 +1,33 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "mf": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/vocab/#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "@vocab": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/id/sample/road-safety/",
+      "@type": "CreativeWork",
+      "name": "通学路の安全を考える学習用サンプル",
+      "description": "架空の提案。実在する予算事業は参照資料であり、費用の根拠・効果・行政の採用を示すものではありません。",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "hasPart": [
+        {
+          "@id": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/id/sample/road-safety/original/"
+        },
+        {
+          "@id": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/id/sample/road-safety/trial/"
+        }
+      ],
+      "mf:editionCode": "YOKOHAMA-SHIGI",
+      "mf:targetCouncilName": "横浜市議会"
+    }
+  ]
+}

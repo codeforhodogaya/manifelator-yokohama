@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "contextPage": "https://example.test/manifelator-yokohama/screen-guide/",
+  "readerScript": "https://example.test/manifelator-yokohama/import-reader.js",
+  "mammoth": "https://example.test/manifelator-yokohama/vendor/import/mammoth.browser.min.js",
+  "ocr": {
+    "workerPath": "https://example.test/manifelator-yokohama/vendor/import/worker.min.js",
+    "corePath": "https://example.test/manifelator-yokohama/vendor/import/core",
+    "langPath": "https://example.test/manifelator-yokohama/vendor/import/lang"
+  },
+  "scope": "VM routing test with mocked engines; not a real browser OCR execution"
+}

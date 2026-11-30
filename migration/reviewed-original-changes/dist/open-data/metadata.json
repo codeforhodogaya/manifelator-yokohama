@@ -1,0 +1,60 @@
+{
+  "title": "Manifelator公開データ",
+  "applicationEdition": {
+    "code": "YOKOHAMA-SHIGI",
+    "label": "横浜市議会版",
+    "municipalityId": "yokohama",
+    "municipalityName": "横浜市",
+    "councilName": "横浜市議会",
+    "councilType": "city_council"
+  },
+  "version": "0.35.0",
+  "generatedAt": "2026-11-05",
+  "source": {
+    "publisher": "横浜市 財政局",
+    "title": "令和8年度予算 資料編（主要事業一覧）",
+    "fiscalYear": 2026,
+    "retrievedAt": "2026-09-17T13:05:57.251Z",
+    "url": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.csv",
+    "page": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.html",
+    "dataset": "https://data.city.yokohama.lg.jp/dataset/zaisei_r8yosan",
+    "pdf": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.pdf",
+    "sourceEncoding": "CP932",
+    "sourceUnit": "百万円",
+    "normalizedUnit": "JPY",
+    "sha256": "9d7d693bb627f95af24f0532a64d8923871ea9717075a65be677dbc87dce7adc",
+    "license": "横浜市の利用条件に従い出典表示。予算データセットはCC BY。",
+    "count": 393,
+    "notes": [
+      "主要事業一覧であり横浜市の全予算ではありません。複数会計や包含関係があるため、市の総予算として合算しません。",
+      "budget は CSV の「８年度予算額」列。withSupplement は「８年度予算額（補正額含む）」列。全ての最新補正を累積した現在額とみなしません。",
+      "公式の百万円表示を円に換算。原資料の丸めにより公式増減と差額が一致しない場合があります。",
+      "IDはアプリ独自IDであり、市が付与した永続的な事業IDではありません。"
+    ]
+  },
+  "identifierPolicy": "2026年度の原資料から作成したアプリ独自ID。市の事業IDではない。原資料を固定し、次年度は別カタログにする。",
+  "canonicalBase": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "resources": [
+    {
+      "url": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/catalog.jsonld",
+      "sha256": "ea2b007deece5a64668abd97a36fb44c5dae48aff6601a76b560572e752b2d71"
+    },
+    {
+      "url": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/catalog.ttl",
+      "sha256": "751bfa97a851196a5f68c5e161108d43b2bed2c5e0c23026ee21910cf271ff85"
+    },
+    {
+      "url": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/projects.csv",
+      "sha256": "fdc4b06dd553142bbffe56068cc3fece9c2b8a46e61f60410e2e2a37b039f67f"
+    },
+    {
+      "url": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/sample.jsonld",
+      "sha256": "85f68e5569261fbfac2917b88375623fd84d92c37809b33d7bd75621fbb52081"
+    },
+    {
+      "url": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/sample.ttl",
+      "sha256": "eb98c1e380ecb777e77480c09828249623fae7eacdeb3ed4e7300d540c4e6d3d"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja" data-version="0.35.1-static.1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#13264a" />
+    <meta
+      name="description"
+      content="横浜市の行政データを根拠に、原案を残して政策を比較するシミュレーター。公開データと再利用ツールを提供。"
+    />
+    <title>Manifelator YOKOHAMA-SHIGI｜横浜の政策を、あなたの約束に</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2313264a'/%3E%3Cpath d='M7 24V9l9 9 9-9v15' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="styles.css?v=0.35.1-static.1" />
+    <link rel="stylesheet" href="knowledge.css" />
+    <script defer src="static-config.js"></script>
+    <script defer src="municipality.js"></script>
+    <script defer src="data.js"></script>
+    <script defer src="sns.js"></script>
+    <script defer src="document-import.js?v=0.35.1-static.1"></script>
+    <script defer src="import-reader.js?v=0.35.1-static.1"></script>
+    <script defer src="import-workspace.js?v=0.35.1-static.1"></script>
+    <script defer src="simulations.js"></script>
+    <script defer src="model.js"></script>
+    <script defer src="visualizations.js"></script>
+    <script defer src="knowledge.js"></script>
+    <script defer src="output.js"></script>
+    <script defer src="budget-pages.js"></script>
+    <script defer src="open-data.js"></script>
+    <script defer src="blocks.js"></script>
+    <script defer src="vendor/leaflet/leaflet.js"></script><script defer src="geography.js"></script><script defer src="policy-map.js"></script><script defer src="registry-model.js"></script>
+    <script defer src="manifest-ai.js"></script>
+    <script defer src="workflow-ui.js?v=0.35.1-static.1"></script>
+    <script defer src="workspace-care.js?v=0.35.1-static.1"></script>
+    <script defer src="app.js?v=0.35.1-static.1"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">本文へ</a>
+    <aside class="sidebar" aria-label="メインメニュー">
+      <a class="brand" href="#home"
+        ><span class="brand-mark">M</span
+        ><span>Manifelator<small>MANIFEST SIMULATOR</small></span></a
+      >
+      <div class="city-label">
+        <span id="municipality-brand">YOKOHAMA-SHIGI</span><a class="version-tag" href="#app-info" aria-label="Manifelatorのバージョン・更新状況">β 0.35.1-static.1</a>
+      </div>
+      <nav id="nav"></nav>
+      <div class="sidebar-bottom">
+        <div class="local-label">PERSONAL WORKSPACE</div>
+        <p>政策の下書きはブラウザに保存</p>
+        <small
+          >第三者には公開されません。<br />大切な案はバックアップも保存してください。</small
+        ><button class="side-button" data-action="export-backup">
+          バックアップを書き出す
+        </button>
+      </div>
+    </aside>
+    <div class="shell">
+      <header class="topbar">
+        <div class="breadcrumbs"><a class="top-home" href="#home" data-nav="home" aria-label="アプリのトップへ戻る">トップへ</a>
+          <span class="edition-context"><span id="municipality-name">横浜市議会版</span><small id="edition-code">YOKOHAMA-SHIGI</small></span> <span>/</span> <span id="crumb">ホーム</span>
+        </div>
+        <div class="top-actions">
+          <span id="save-status" class="save-status" role="status"
+            >このブラウザに保存</span
+          ><button class="button primary" data-nav="manifest">
+            マニフェストを見る <span aria-hidden="true">↗</span>
+          </button>
+          <details class="app-menu" id="app-menu">
+            <summary aria-label="設定・ヘルプ・運営情報のメニューを開く"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+            <div class="app-menu-panel"><a href="#help" data-nav="help">使い方・ヘルプ</a><a href="#settings" data-nav="settings">設定・バックアップ</a><a href="#app-info" data-nav="app-info">Manifelatorについて</a><a href="#sources" data-nav="sources">出典・利用上の注意</a><a href="#about" data-nav="about">運営・開発について</a></div>
+          </details>
+        </div>
+      </header>
+      <div class="workspace-notice">
+        <span
+          >β版：運営者への送信・Web公開・正式認証は未対応です。</span
+        >
+      </div>
+      <div class="storage-location-note">下書きはこのブラウザに保存。<a href="#settings" data-nav="settings">バックアップ・引き継ぎ</a></div>
+      <main id="main" tabindex="-1"></main>
+      <footer class="footer">
+        <p class="footer-name">Manifelator（マニフェレーター）</p>
+        <p class="footer-note">横浜市の公式サービスではありません。</p>
+        <nav class="footer-links" id="page-help" aria-label="このページの使い方"></nav>
+      </footer>
+    </div>
+    <dialog
+      id="editor-dialog"
+      class="editor-dialog"
+      aria-labelledby="editor-title"
+    >
+      <div id="editor-body"></div>
+    </dialog>
+    <dialog
+      id="small-dialog"
+      class="small-dialog"
+      aria-labelledby="small-title"
+    >
+      <div id="small-body"></div>
+    </dialog>
+    <dialog id="editor-discard-dialog" class="small-dialog" aria-labelledby="editor-discard-title" aria-describedby="editor-discard-description">
+      <div class="dialog-head"><h2 id="editor-discard-title">保存せずに閉じますか？</h2></div>
+      <div class="dialog-content"><p id="editor-discard-description">入力した変更はまだ保存されていません。保存済みの政策は変更しません。</p></div>
+      <div class="dialog-foot"><div class="actions">
+        <button type="button" class="button" data-action="editor-continue" autofocus>編集を続ける</button>
+        <button type="button" class="button danger" data-action="editor-discard">保存せず閉じる</button>
+      </div></div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite" class="toast"></div>
+    <input
+      type="file"
+      id="import-file"
+      accept="application/json,.json"
+      hidden
+    />
+    <div id="print-content"></div>
+    <noscript
+      >このアプリの操作にはJavaScriptが必要です。ブラウザ設定で有効にしてください。</noscript
+    >
+  </body>
+</html>

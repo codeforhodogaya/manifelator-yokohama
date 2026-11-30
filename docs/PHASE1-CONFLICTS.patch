@@ -1,0 +1,157 @@
+--- main/.gitignore
++++ phase1/.gitignore
+@@ -80,7 +80,7 @@
+ 
+ # Nuxt.js build / generate output
+ .nuxt
+-dist
++# Manifelator dist/ is maintained source; only dist/client and dist/server are generated.
+ .output
+ 
+ # Gatsby files
+@@ -147,3 +147,13 @@
+ 
+ # Turbo Repo
+ .turbo
++
++_site/
++pages-reports/
++node_modules/
++.env
++dist/client/
++dist/server/
++
++# Also ignore an executor-local dependency symlink.
++node_modules
+
+--- main/README.md
++++ phase1/README.md
+@@ -1 +1,43 @@
+-# manifelator-yokohama+# manifelator-yokohama
++
++Manifelator YOKOHAMA-SHIGI **0.35.1-static.1／GitHub Pages候補版**。
++元β0.35.0からの移行フェーズ第1弾。mainへ反映・push・デプロイしていません。基準パス `/manifelator-yokohama/`。
++
++- 確定仕様：[docs/STATIC-DECISIONS.md](docs/STATIC-DECISIONS.md)
++- 今回の実装・検証：[docs/PHASE1-REPORT.md](docs/PHASE1-REPORT.md)
++- 元のSites版READMEは[docs/README-sites-0.35.0.md](docs/README-sites-0.35.0.md)に保全。
++- 取り込み時の全ファイルハッシュ：[IMPORT-PROVENANCE.json](IMPORT-PROVENANCE.json)。元コミット `fc424b9dcd6b245617e7164d8cf8dc52b6965fdb`。
++
++## 抽出・再生成・検証
++
++配布済みdistと全アセットが揃っていれば、抽出のみは依存インストールなしで実行できます。Node 22以上で:
++
++```sh
++node scripts/build-pages.mjs
++```
++
++`_site/` と `pages-reports/files.json・files.tsv・readiness.json` が出ます。_siteをさらに同名フォルダーで包まないでください。サブパス配信のホスト側で `/manifelator-yokohama/` に割り当てます。
++
++編集後に固定データ・図解・URI・SPARQL固定例まで再生成する場合、固定lockfileの依存を用意して:
++
++```sh
++pnpm install --frozen-lockfile
++npm run pages:prepare
++npm test
++```
++
++既存の`npm run build`は保全されたSites Worker用です。Pagesのビルドには使用しません。今回の検証環境はNode24.22.3、既存の固定依存。別の環境での新規インストールとActions実行は未検証です。
++
++`npm test`は静的版に適用する92件の選択済み試験です。元のサーバー用試験は削除せず`test:sites-legacy`、元DOM全画面試験は`test:dom:sites-legacy`として保全しています。停止仕様への書換え前の試験を静的版の合格実績には数えません。
++
++## 提供範囲
++
++政策の作成・試算・端末内保存/バックアップ・復元・ファイル/PDF/OCR取込・本人地図・出力・自前AIへの手動受渡しを維持。URL本文自動取得、共有台帳、市民投稿/審査、共有保存/対話、共通地図、GitHub公開連携、サーバーSPARQLを停止しています。新しい共通台帳/共通地図デモはありません。
++
++固定SPARQL例は現在**案Bの事前計算表示**。案AのWeb Worker統合/実機性能判定は後続です。下書きは自動で公開・クラウド同期されません。背景地図・明示的に開く出典は外部通信があります。
++
++## 公開ゲート
++
++`node scripts/build-pages.mjs --release` は意図して停止します。候補版は公開承認済みではありません。実機試験、SPARQL採否、動画/図版の再配布条件、本番HTTPS URLの受入などを残しています。workflowは既存準備キットのままで、自動公開は有効にしていません。
++
++旧SitesのURI転送は保証しません。URI対応表は移行記録で、全件owl:sameAsを意味しません。原出典/未知URIは保持します。公開用LOD ZIP保存だけではWeb公開されません。
+
+--- main/docs/PAGES-HANDOFF.md
++++ phase1/docs/PAGES-HANDOFF.md
+@@ -75,3 +75,7 @@
+ リスク: URL一括置換による出典破壊、未配置OCR資材、API依存画面の残存、同一github.ioオリジンの保存キー衝突。
+ 
+ 公式根拠: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
++
++## 2026-12-01 第1弾実装の追記
++
++上記本文は元の準備キットの履歴です。今回の静的候補は0.35.1-static.1。具体的な充足・残件はPHASE1-REPORT.md、確定仕様はSTATIC-DECISIONS.md、最新抽出結果は生成pages-reports/readiness.jsonを参照してください。docs/READINESS.jsonは比較基線として元の内容を保持しています。公開ゲートは未解除で、main反映・Actions実行・デプロイは行っていません。
+
+--- main/scripts/build-pages.mjs
++++ phase1/scripts/build-pages.mjs
+@@ -1,40 +1,30 @@
+-// Extraction candidate, not a compatibility patch. Node >=22, no dependencies.
+-import fs from 'node:fs';
+-import path from 'node:path';
+-import crypto from 'node:crypto';
+-const root=process.cwd(), source=path.join(root,'dist'), out=path.join(root,'_site');
+-const reportDir=path.join(root,'pages-reports');
+-const base='/manifelator-yokohama/';
+-const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+-if(JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version!=='0.35.0')throw Error('Expected beta 0.35.0 source');
+-const roots=new Set(['screen-guide','open-data','data','vendor','videos','downloads','maps','citizens','manifestos']);
+-const exts=new Set(['.html','.css','.js','.mjs','.json','.jsonld','.ttl','.csv','.md','.txt','.svg','.png','.jpg','.jpeg','.webp','.gif','.ico','.pdf','.mp4','.webm','.woff','.woff2','.ttf','.otf','.wasm','.gz','.bcmap']);
+-const rows=[],issues=[];
+-fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});fs.mkdirSync(reportDir,{recursive:true});
+-function visit(dir,rel=''){
+- for(const entry of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
+-  const name=rel?rel+'/'+entry.name:entry.name, full=path.join(dir,entry.name);
+-  if(entry.isSymbolicLink())throw Error('Symlink rejected: '+name);
+-  if(entry.name.startsWith('.')||['client','server','node_modules'].includes(entry.name))continue;
+-  if(entry.isDirectory()){if(roots.has(name.split('/')[0]))visit(full,name);continue;}
+-  if(!entry.isFile()||(!exts.has(path.extname(name).toLowerCase())&&!['LICENSE','NOTICE'].includes(entry.name)))continue;
+-  const bytes=fs.readFileSync(full);const target=path.join(out,name);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,bytes);
+-  rows.push({path:name,bytes:bytes.length,sha256:hash(bytes)});
+-  if(/\.(html|css|js|mjs|json|jsonld|ttl|csv)$/.test(name)){
+-   const text=bytes.toString('utf8');
+-   for(const [kind,re] of [['api-reference',/\/api\//],['old-site-reference',/manifelator-yokohama\.chobery\.chatgpt\.site/],['root-reference',/(?:href|src|action)=["']\/(?!\/)|(?:fetch\(|url\()["']?\/(?!\/)/]]){
+-    if(re.test(text))issues.push({path:name,kind});
+-   }
+-  }
+- }
+-}
+-visit(source);
+-if(!rows.some(r=>r.path==='index.html'))throw Error('Missing index.html');
+-fs.writeFileSync(path.join(out,'.nojekyll'),'');rows.push({path:'.nojekyll',bytes:0,sha256:hash('')});rows.sort((a,b)=>a.path.localeCompare(b.path));
+-const digest=hash(JSON.stringify(rows));
+-const report={sourceVersion:'0.35.0',basePath:base,files:rows.length,bytes:rows.reduce((n,r)=>n+r.bytes,0),digest,issues,releaseReady:false,note:'Reference scan is advisory, not a runtime or secret audit. Review every occurrence; preserve provenance URLs.'};
+-fs.writeFileSync(path.join(reportDir,'files.json'),JSON.stringify(rows,null,2));
+-fs.writeFileSync(path.join(reportDir,'readiness.json'),JSON.stringify(report,null,2));
+-fs.writeFileSync(path.join(reportDir,'files.tsv'),'path\tbytes\tsha256\n'+rows.map(r=>[r.path,r.bytes,r.sha256].join('\t')).join('\n')+'\n');
+-console.log(JSON.stringify({files:report.files,bytes:report.bytes,referenceFindings:issues.length,releaseReady:false}));
+-if(process.argv.includes('--release'))throw Error('Release blocked: static capability UI, subpath and LOD adaptation plus acceptance tests are not implemented. Replace this gate only after the documented review.');
++// Static candidate extraction; source files are never rewritten here. Node >=22.
++import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
++const root=process.cwd(),source=path.join(root,'dist'),out=path.join(root,'_site'),reports=path.join(root,'pages-reports');
++const cfg=JSON.parse(fs.readFileSync(path.join(source,'version.json'))),pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json')));
++if(cfg.version!=='0.35.1-static.1'||pkg.version!==cfg.version||cfg.sourceVersion!=='0.35.0')throw Error('Unexpected static/source version');
++const base='/manifelator-yokohama/',hash=b=>crypto.createHash('sha256').update(b).digest('hex');
++const roots=new Set(['screen-guide','open-data','data','vendor','videos','downloads','maps','citizens','manifestos','sparql-demo']);
++const exts=new Set(['.html','.css','.js','.mjs','.json','.jsonld','.ttl','.csv','.tsv','.rq','.md','.txt','.svg','.png','.jpg','.jpeg','.webp','.gif','.ico','.pdf','.mp4','.webm','.woff','.woff2','.ttf','.otf','.pfb','.wasm','.gz','.bcmap']);
++const excluded=new Set(['README.md','MANUAL.md','QA.md','REFRESH.md','AUDIT.md']); // preserved under source, not misleading Sites instructions in runtime
++const rows=[],issues=[],skipped=[];
++fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});fs.mkdirSync(reports,{recursive:true});
++function visit(dir,rel=''){for(const entry of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
++ const name=rel?rel+'/'+entry.name:entry.name,full=path.join(dir,entry.name);
++ if(entry.isSymbolicLink())throw Error('Symlink rejected: '+name);
++ if(entry.name.startsWith('.')||['client','server','node_modules'].includes(entry.name))continue;
++ if(entry.isDirectory()){if(roots.has(name.split('/')[0]))visit(full,name);continue;}
++ if(!entry.isFile())continue;
++ const allowed=!excluded.has(name)&&(exts.has(path.extname(name).toLowerCase())||/^(?:LICEN[CS]E(?:_|\.|$)|NOTICE)/i.test(entry.name)||name==='open-data/source-tools.zip');
++ if(!allowed){skipped.push(name);continue;}
++ const bytes=fs.readFileSync(full),target=path.join(out,name);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,bytes);rows.push({path:name,bytes:bytes.length,sha256:hash(bytes)});
++ if(/\.(html|css|js|mjs|json|jsonld|ttl|csv)$/.test(name))for(const [kind,re] of [['api-reference',/\/api\//],['old-site-reference',/manifelator-yokohama\.chobery\.chatgpt\.site/],['root-reference',/(?:href|src|action)=["']\/(?!\/)|(?:fetch\(|url\()["']?\/(?!\/)/]])if(re.test(bytes.toString('utf8')))issues.push({path:name,kind});
++}}
++visit(source);if(!rows.some(r=>r.path==='index.html'))throw Error('Missing index.html');fs.writeFileSync(path.join(out,'.nojekyll'),'');rows.push({path:'.nojekyll',bytes:0,sha256:hash('')});rows.sort((a,b)=>a.path.localeCompare(b.path));
++const counts=list=>Object.fromEntries(['api-reference','root-reference','old-site-reference'].map(k=>[k,list.filter(x=>x.kind===k).length]));
++const baseline=JSON.parse(fs.readFileSync(path.join(root,'docs/READINESS.json')));
++const report={sourceVersion:cfg.sourceVersion,version:cfg.version,basePath:base,files:rows.length,bytes:rows.reduce((n,r)=>n+r.bytes,0),digest:hash(JSON.stringify(rows)),issues,issueCounts:counts(issues),releaseReady:false,remainingGates:['real devices and Worker memory','SPARQL A/B decision','media rights confirmation','production URL and HTTPS acceptance'],note:'Same advisory regex and file×kind counting as baseline. Correct subpath-absolute references also match root-reference; provenance/migration records may legitimately match old-site-reference. Runtime and role checks are separate.'};
++for(const [name,value]of [['files.json',rows],['readiness.json',report],['readiness-diff.json',{baseline:counts(baseline.issues),candidate:counts(issues),delta:Object.fromEntries(Object.keys(report.issueCounts).map(k=>[k,report.issueCounts[k]-counts(baseline.issues)[k]])),baselineFiles:baseline.files,candidateFiles:rows.length,unit:'file × kind; same original regex, not unresolved runtime failures'}],['extraction-exclusions.json',skipped]])fs.writeFileSync(path.join(reports,name),JSON.stringify(value,null,2)+'\n');
++fs.writeFileSync(path.join(reports,'files.tsv'),'path\tbytes\tsha256\n'+rows.map(r=>[r.path,r.bytes,r.sha256].join('\t')).join('\n')+'\n');
++console.log(JSON.stringify({files:report.files,bytes:report.bytes,issues:report.issueCounts,releaseReady:false}));
++if(process.argv.includes('--release'))throw Error('Release blocked: real-device, media rights, SPARQL decision and production acceptance remain. Phase1 does not authorize publication.');

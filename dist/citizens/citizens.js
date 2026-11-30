@@ -1,0 +1,1 @@
+/* Server entry removed from the static build. */

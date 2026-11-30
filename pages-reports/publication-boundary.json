@@ -1,0 +1,49 @@
+{
+  "target": "source and Pages separately",
+  "heuristicCredentialMatches": [
+    {
+      "path": "dist/vendor/import/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "kind": "aws-key"
+    },
+    {
+      "path": "dist/vendor/import/core/tesseract-core-simd-lstm.wasm.js",
+      "kind": "aws-key"
+    },
+    {
+      "path": "dist/vendor/import/core/tesseract-core-lstm.wasm.js",
+      "kind": "aws-key"
+    }
+  ],
+  "notAComprehensiveSecretAudit": true,
+  "excluded": [
+    ".git",
+    ".env*",
+    ".openai",
+    "node_modules",
+    "dist/server",
+    "dist/client"
+  ],
+  "D1UserRecordsImported": false,
+  "mediaRightsVerified": false,
+  "reviewedMatches": [
+    {
+      "path": "dist/vendor/import/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "classification": "false-positive candidate in pinned embedded WASM payload",
+      "basis": "Runtime-configured credentials absent; same vendor byte hashes as original source",
+      "action": "preserve third-party bytes"
+    },
+    {
+      "path": "dist/vendor/import/core/tesseract-core-simd-lstm.wasm.js",
+      "classification": "false-positive candidate in pinned embedded WASM payload",
+      "basis": "Runtime-configured credentials absent; same vendor byte hashes as original source",
+      "action": "preserve third-party bytes"
+    },
+    {
+      "path": "dist/vendor/import/core/tesseract-core-lstm.wasm.js",
+      "classification": "false-positive candidate in pinned embedded WASM payload",
+      "basis": "Runtime-configured credentials absent; same vendor byte hashes as original source",
+      "action": "preserve third-party bytes"
+    }
+  ],
+  "credentialsConfirmed": 0
+}

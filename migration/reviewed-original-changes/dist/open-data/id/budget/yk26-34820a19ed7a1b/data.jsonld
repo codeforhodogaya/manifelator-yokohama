@@ -1,0 +1,54 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "mf": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/vocab/#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "@vocab": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/id/budget/yk26-34820a19ed7a1b/",
+      "@type": [
+        "CreativeWork",
+        "mf:BudgetProject"
+      ],
+      "name": "保育・教育施設向上支援費",
+      "identifier": "yk26-34820a19ed7a1b",
+      "isPartOf": {
+        "@id": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/"
+      },
+      "about": {
+        "@id": "https://manifelator-yokohama.chobery.chatgpt.site/open-data/id/category/4/"
+      },
+      "spatialCoverage": {
+        "@id": "https://www.city.yokohama.lg.jp/"
+      },
+      "mf:department": "こども青少年局",
+      "mf:fiscalYear": 2026,
+      "mf:budgetJpy": 41106000000,
+      "mf:previousBudgetJpy": 39616000000,
+      "mf:sourceRow": 187,
+      "prov:wasDerivedFrom": {
+        "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.csv"
+      },
+      "citation": [
+        {
+          "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.html"
+        },
+        {
+          "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.pdf"
+        }
+      ],
+      "rdfs:seeAlso": {
+        "@id": "https://www.city.yokohama.lg.jp/city-info/zaisei/jokyo/yosan/r8/r8yosan.files/R8yosan-shuyou.pdf#page=28"
+      },
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
+}

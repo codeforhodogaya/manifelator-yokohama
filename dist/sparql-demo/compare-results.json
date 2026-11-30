@@ -1,0 +1,56 @@
+{
+  "head": {
+    "vars": [
+      "proposal",
+      "title",
+      "year1",
+      "year2"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "proposal": {
+          "type": "uri",
+          "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+        },
+        "title": {
+          "type": "literal",
+          "value": "危険箇所を調べ、対策案を比較する（原案）",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "year1": {
+          "type": "literal",
+          "value": "100000000",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        },
+        "year2": {
+          "type": "literal",
+          "value": "100000000",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      },
+      {
+        "proposal": {
+          "type": "uri",
+          "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/"
+        },
+        "title": {
+          "type": "literal",
+          "value": "重点地域から段階的に進める（試算案）",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "year1": {
+          "type": "literal",
+          "value": "50000000",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        },
+        "year2": {
+          "type": "literal",
+          "value": "150000000",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      }
+    ]
+  }
+}
