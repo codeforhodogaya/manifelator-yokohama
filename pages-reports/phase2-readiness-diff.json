@@ -1,0 +1,26 @@
+{
+  "baseline": "phase1 commit e66d2a3a25c616028a140f96cb6a58976d16c7dc",
+  "unit": "file x kind (same regex)",
+  "before": {
+    "api-reference": 0,
+    "root-reference": 437,
+    "old-site-reference": 2
+  },
+  "after": {
+    "api-reference": 0,
+    "root-reference": 437,
+    "old-site-reference": 2
+  },
+  "delta": {
+    "api-reference": 0,
+    "root-reference": 0,
+    "old-site-reference": 0
+  },
+  "addedIssues": [],
+  "removedIssues": [],
+  "extractedDigestBefore": "7c7339ada6868cd37b240d0f8038b1650fdfa8964918f69709bce70b82160dff",
+  "extractedDigestAfter": "7c7339ada6868cd37b240d0f8038b1650fdfa8964918f69709bce70b82160dff",
+  "files": 1184,
+  "bytes": 110438050,
+  "releaseReady": false
+}

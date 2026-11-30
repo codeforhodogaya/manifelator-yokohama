@@ -1,3 +1,15 @@
+# 現在の引継ぎ状態（2026-12-01・第2弾）
+
+現在の版名は **0.35.1-static.1**、元版は0.35.0。作業先は`migration/pages-static`のみです。4競合を統合し、現在の抽出コマンドは`node scripts/build-pages.mjs`。package.jsonとdist/version.jsonの版名・元版を照合します。詳細と再検証結果は[PHASE2-REPORT.md](PHASE2-REPORT.md)を参照してください。
+
+`docs/READINESS.json`は旧準備キットの比較基線として保持し、最新結果は`pages-reports/readiness.json`です。`--release`は意図して停止し、公開ゲートは未解除。main・workflow・Pages設定は変更しません。
+
+抽出許可にはSPARQL固定例、PDF標準フォント（.pfb）、ライセンス類、明示許可した`open-data/source-tools.zip`を含みます。その他のZIP・Sites専用説明書は配信対象外ですが、ソースに保持しています。旧手順の「0.35.0以外なら停止」「ZIPを配信しない」は下記の当時の仕様です。現在は版名整合検査と上記ZIPの限定許可に更新しました。
+
+以下の準備キット本文と第1弾追記は、作業の根拠・来歴として省略せず保存します。ここに記載された過去時点の未実施事項は、最新報告の検証済み／未検証の区分を優先してください。
+
+---
+
 # β0.35.0 GitHub Pages移行用準備物（2026-11-05）
 
 対象: codeforhodogaya/manifelator-yokohama、main、Public。
@@ -75,3 +87,11 @@ checkout@v6、configure-pages@v5、upload-pages-artifact@v4、deploy-pages@v4は
 リスク: URL一括置換による出典破壊、未配置OCR資材、API依存画面の残存、同一github.ioオリジンの保存キー衝突。
 
 公式根拠: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+
+## 2026-12-01 第1弾実装の追記
+
+上記本文は元の準備キットの履歴です。今回の静的候補は0.35.1-static.1。具体的な充足・残件はPHASE1-REPORT.md、確定仕様はSTATIC-DECISIONS.md、最新抽出結果は生成pages-reports/readiness.jsonを参照してください。docs/READINESS.jsonは比較基線として元の内容を保持しています。公開ゲートは未解除で、main反映・Actions実行・デプロイは行っていません。
+
+## 第2弾での競合原本の扱い
+
+`migration/phase1-conflicts/`の4原本は残しています。準備キット側の原本はmainのコミット`930f4040ee6fc5ace2961938c7a0a629636b9ae0`から取得できます。版名ガード以外の抽出・安全性確認機能も保持／拡張し、ソースの自動書換えは行いません。
