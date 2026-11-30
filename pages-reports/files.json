@@ -5641,8 +5641,8 @@
   },
   {
     "path": "version.json",
-    "bytes": 230,
-    "sha256": "907ae1ec581dd8e2aa3820ef43a6f554360ad5ea286b0c4392b2a312c0276b8d"
+    "bytes": 368,
+    "sha256": "a54b9c6f41a3b76ebe61a9db01d66b9e4bd7a6969f260dbb5de839ddc1eb546d"
   },
   {
     "path": "videos/backup.jpg",

@@ -1,3 +1,7 @@
+# 2026-12-01 公開承認の更新
+
+Sさんの決定により公開を承認。実機・SPARQL最終判断・本番受入は公開後の未完了として追跡します。[公開記録](docs/PUBLICATION-2026-12-01.md)を参照。以下には公開前の履歴を含みます。
+
 # manifelator-yokohama
 
 Manifelator YOKOHAMA-SHIGI **0.35.1-static.1／GitHub Pages候補版**。

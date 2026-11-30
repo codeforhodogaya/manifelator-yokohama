@@ -12,6 +12,7 @@
     "data:publish": "node scripts/build-open-data.mjs",
     "pages:build": "node scripts/build-pages.mjs",
     "pages:prepare": "node scripts/build-static-guide.cjs && node scripts/build-open-data.mjs && node scripts/build-uri-migration.mjs && node scripts/build-sparql-demo.mjs && node scripts/build-pages.mjs",
+    "test:release-gate": "node --test tests/release-gate.test.mjs",
     "test:static": "node --test tests/static-pages.test.cjs tests/static-pdf-assets.test.mjs",
     "test:sites-legacy": "node --test tests/workspace-care.test.cjs tests/municipality.test.cjs tests/model.test.cjs tests/document-import.test.cjs tests/import-reader.test.cjs tests/import-engines.test.mjs tests/import-source.test.mjs tests/import-worker.test.mjs tests/activity.test.cjs tests/activity-server.test.mjs tests/simulations.test.cjs tests/dialogue-server.test.mjs tests/open-data.test.cjs tests/github-server.test.mjs tests/lod-package.test.cjs tests/knowledge.test.cjs tests/registry.test.cjs tests/registry-server.test.mjs tests/worker-runtime.test.mjs tests/manifest-ai.test.cjs tests/geography.test.cjs",
     "test:dom:sites-legacy": "node --test tests/dom.test.cjs tests/dialogue-dom.test.cjs tests/github-dom.test.cjs tests/knowledge-dom.test.cjs tests/registry-dom.test.cjs tests/geography-dom.test.cjs"

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "version": "0.35.1-static.1",
+  "publicationAuthorized": true,
+  "authorizedBy": "Sさん",
+  "decisionDate": "2026-12-01",
+  "decisionSource": "このチャットの2026-12-01の公開再開指示。権利確認完了、および実機・SPARQL・本番受入の公開後移行を明示。",
+  "acceptanceComplete": false,
+  "items": {
+    "staticConversion": {
+      "status": "verified",
+      "date": "2026-12-01",
+      "evidence": "第2弾で静的抽出1184件、API参照0、配布ハッシュ一致を確認。",
+      "files": [
+        {
+          "path": "pages-reports/phase2-readiness-diff.json",
+          "sha256": "e4bbb49454dd09a95b93823950fcb92b3506a5c268057764a41403dc5673a86a"
+        }
+      ]
+    },
+    "automatedTests": {
+      "status": "verified",
+      "date": "2026-12-01",
+      "evidence": "第2弾のnpm test: 92成功、0失敗、0スキップ。今回のゲートは別途追加試験。 公開版メタデータ更新後も既存92件成功、公開ゲート追加33件成功。",
+      "files": [
+        {
+          "path": "pages-reports/phase2-test.log",
+          "sha256": "48a692b996769e3f510cdeeb07e7fc88e24d0b4bea1b616e148fe346f4c5b3d4"
+        },
+        {
+          "path": "pages-reports/publication-tests.log",
+          "sha256": "8a67d8e3ca718fd4c4a18ea9eec21e39b71dd0beeeb7c38739835a90efd6cbcc"
+        },
+        {
+          "path": "pages-reports/publication-gate-tests.log",
+          "sha256": "798af351f5bd2018d6ad3400a5b2c4946096dd259273a69c97f73e20d1c6cc8f"
+        }
+      ]
+    },
+    "browserAcceptance": {
+      "status": "verified",
+      "date": "2026-12-01",
+      "evidence": "Cloud Chromeで7操作成功。DOMによる出力・復元試験。HTTP1183/1184成功、.nojekyllの404は本番受入で追跡。実機合格とはしない。",
+      "files": [
+        {
+          "path": "pages-reports/phase2-acceptance.json",
+          "sha256": "43cbeda25ef9686dde62849b19d2704c8c98abd9cfe705ad0cde900ef14d945d"
+        }
+      ]
+    },
+    "mediaRights": {
+      "status": "owner-confirmed",
+      "date": "2026-12-01",
+      "confirmedBy": "Sさん",
+      "evidence": "Sさんの指示による本人確認申告：動画21本は自前の画面収録、BGM・効果音の利用条件に問題なし、ナレーション・字幕およびロゴ・アイコンに第三者の権利物なし。公開作業再開を指示。AIによる権利保証ではない。",
+      "reportedVideoCount": 21,
+      "inventoryVideoCount": 26,
+      "inventoryNote": "申告件数21本と元dist内MP4 26本は区別して記録。全26本の個別確認をAIが実施したとは扱わない。",
+      "files": []
+    },
+    "dependencyLicenses": {
+      "status": "owner-confirmed",
+      "date": "2026-12-01",
+      "confirmedBy": "Sさん側",
+      "evidence": "依存ライブラリのライセンス同梱を実物確認済みとのユーザー申告。",
+      "files": []
+    },
+    "budgetAttribution": {
+      "status": "owner-confirmed",
+      "date": "2026-12-01",
+      "confirmedBy": "Sさん側",
+      "evidence": "横浜市予算データの出典表示を実物確認済みとのユーザー申告。",
+      "files": []
+    },
+    "physicalDevices": {
+      "status": "deferred-post-publication",
+      "completion": "pending",
+      "date": "2026-12-01",
+      "decisionBy": "Sさん",
+      "evidence": "2026-12-01のSさんの決定：先に公開し、この項目は公開後の受入へ移行する。合格扱いにしない。",
+      "tracking": "実機試験（iPhone Safari・iPad、Android実機は未確保）",
+      "files": []
+    },
+    "sparqlDecision": {
+      "status": "deferred-post-publication",
+      "completion": "pending",
+      "date": "2026-12-01",
+      "decisionBy": "Sさん",
+      "evidence": "2026-12-01のSさんの決定：先に公開し、この項目は公開後の受入へ移行する。合格扱いにしない。",
+      "tracking": "SPARQL案A/Bの最終判断・Worker性能",
+      "files": []
+    },
+    "productionAcceptance": {
+      "status": "deferred-post-publication",
+      "completion": "pending",
+      "date": "2026-12-01",
+      "decisionBy": "Sさん",
+      "evidence": "2026-12-01のSさんの決定：先に公開し、この項目は公開後の受入へ移行する。合格扱いにしない。",
+      "tracking": "本番HTTPS受入・.nojekyll処理・公開URL確認",
+      "files": []
+    }
+  }
+}

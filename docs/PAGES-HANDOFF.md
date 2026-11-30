@@ -1,3 +1,7 @@
+# 2026-12-01 公開承認の更新
+
+Sさんの決定により公開を承認。実機・SPARQL最終判断・本番受入は公開後の未完了として追跡します。[公開記録](PUBLICATION-2026-12-01.md)を参照。以下には公開前の履歴を含みます。
+
 # 現在の引継ぎ状態（2026-12-01・第2弾）
 
 現在の版名は **0.35.1-static.1**、元版は0.35.0。作業先は`migration/pages-static`のみです。4競合を統合し、現在の抽出コマンドは`node scripts/build-pages.mjs`。package.jsonとdist/version.jsonの版名・元版を照合します。詳細と再検証結果は[PHASE2-REPORT.md](PHASE2-REPORT.md)を参照してください。

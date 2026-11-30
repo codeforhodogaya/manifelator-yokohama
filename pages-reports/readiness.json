@@ -3,8 +3,8 @@
   "version": "0.35.1-static.1",
   "basePath": "/manifelator-yokohama/",
   "files": 1184,
-  "bytes": 110438050,
-  "digest": "7c7339ada6868cd37b240d0f8038b1650fdfa8964918f69709bce70b82160dff",
+  "bytes": 110438188,
+  "digest": "1f8e560fb456c88c6dbc67e2438a38c54c8fe6e9553210c2db3930340bc856c4",
   "issues": [
     {
       "path": "404.html",
@@ -1768,12 +1768,14 @@
     "root-reference": 437,
     "old-site-reference": 2
   },
-  "releaseReady": false,
-  "remainingGates": [
-    "real devices and Worker memory",
-    "SPARQL A/B decision",
-    "media rights confirmation",
-    "production URL and HTTPS acceptance"
+  "releaseReady": true,
+  "acceptanceComplete": false,
+  "releaseRecord": "docs/RELEASE-RECORD.json",
+  "pendingAcceptance": [
+    "physicalDevices",
+    "sparqlDecision",
+    "productionAcceptance"
   ],
+  "gateError": null,
   "note": "Same advisory regex and file×kind counting as baseline. Correct subpath-absolute references also match root-reference; provenance/migration records may legitimately match old-site-reference. Runtime and role checks are separate."
 }

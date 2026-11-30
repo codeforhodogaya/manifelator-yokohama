@@ -1,0 +1,41 @@
+✔ valid dated record authorizes publication while acceptance stays pending (3.307816ms)
+✔ staticConversion: missing status blocks release (0.59109ms)
+✔ staticConversion: missing date blocks release (0.256817ms)
+✔ staticConversion: missing evidence blocks release (0.204798ms)
+✔ automatedTests: missing status blocks release (2.602505ms)
+✔ automatedTests: missing date blocks release (0.300943ms)
+✔ automatedTests: missing evidence blocks release (0.340071ms)
+✔ browserAcceptance: missing status blocks release (0.349256ms)
+✔ browserAcceptance: missing date blocks release (0.706503ms)
+✔ browserAcceptance: missing evidence blocks release (0.450668ms)
+✔ mediaRights: missing status blocks release (0.324539ms)
+✔ mediaRights: missing date blocks release (0.226992ms)
+✔ mediaRights: missing evidence blocks release (0.361915ms)
+✔ dependencyLicenses: missing status blocks release (0.357618ms)
+✔ dependencyLicenses: missing date blocks release (0.29904ms)
+✔ dependencyLicenses: missing evidence blocks release (0.289286ms)
+✔ budgetAttribution: missing status blocks release (0.174723ms)
+✔ budgetAttribution: missing date blocks release (0.246511ms)
+✔ budgetAttribution: missing evidence blocks release (0.260301ms)
+✔ physicalDevices: missing status blocks release (0.378539ms)
+✔ physicalDevices: missing date blocks release (0.220452ms)
+✔ physicalDevices: missing evidence blocks release (0.641915ms)
+✔ sparqlDecision: missing status blocks release (0.195464ms)
+✔ sparqlDecision: missing date blocks release (0.530718ms)
+✔ sparqlDecision: missing evidence blocks release (0.532461ms)
+✔ productionAcceptance: missing status blocks release (0.347562ms)
+✔ productionAcceptance: missing date blocks release (0.36587ms)
+✔ productionAcceptance: missing evidence blocks release (0.727674ms)
+✔ missing record fails closed (0.488214ms)
+✔ missing authorization and wrong version block release (0.248524ms)
+✔ deferred acceptance cannot be silently passed (0.301924ms)
+✔ missing or altered evidence blocks release (4.203969ms)
+✔ invalid dates and mismatched publication flags block release (0.564379ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.029943
