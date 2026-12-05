@@ -2,9 +2,9 @@
   "sourceVersion": "0.35.0",
   "version": "0.35.1-static.1",
   "basePath": "/manifelator-yokohama/",
-  "files": 1184,
-  "bytes": 110438188,
-  "digest": "1f8e560fb456c88c6dbc67e2438a38c54c8fe6e9553210c2db3930340bc856c4",
+  "files": 1198,
+  "bytes": 112551430,
+  "digest": "17e103238d32b297fcaaa9c7be2918232e3bbbf0204ff6a3da3fa2edae5d00d1",
   "issues": [
     {
       "path": "404.html",

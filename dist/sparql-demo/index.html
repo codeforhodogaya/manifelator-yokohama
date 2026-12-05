@@ -1,75 +1,11 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>固定SPARQL例｜Manifelator YOKOHAMA-SHIGI</title><link rel="stylesheet" href="../styles.css"><header class="topbar"><a href="../#open-data">データ出力・再利用へ</a></header><main style="max-width:60rem;margin:auto;padding:1rem"><h1>固定サンプルのSPARQL例</h1><p class="note">架空サンプル32三つ組の事前計算結果です。この画面でクエリを実行していません。共通台帳や利用者の未公開政策を検索しません。案Aの実機検証・採否は12月9日までの後続工程です。</p><section class="page-panel"><h2>原案と試算案の年度額</h2><pre style="white-space:pre-wrap">PREFIX schema: &lt;https://schema.org/&gt;
-PREFIX mf: &lt;https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#&gt;
-SELECT ?proposal ?title ?year1 ?year2 WHERE { ?proposal schema:name ?title ; mf:year1Jpy ?year1 ; mf:year2Jpy ?year2 . } ORDER BY ?proposal LIMIT 20</pre><pre style="white-space:pre-wrap">{
-  &quot;head&quot;: {
-    &quot;vars&quot;: [
-      &quot;proposal&quot;,
-      &quot;title&quot;,
-      &quot;year1&quot;,
-      &quot;year2&quot;
-    ]
-  },
-  &quot;results&quot;: {
-    &quot;bindings&quot;: [
-      {
-        &quot;proposal&quot;: {
-          &quot;type&quot;: &quot;uri&quot;,
-          &quot;value&quot;: &quot;https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/&quot;
-        },
-        &quot;title&quot;: {
-          &quot;type&quot;: &quot;literal&quot;,
-          &quot;value&quot;: &quot;危険箇所を調べ、対策案を比較する（原案）&quot;,
-          &quot;datatype&quot;: &quot;http://www.w3.org/2001/XMLSchema#string&quot;
-        },
-        &quot;year1&quot;: {
-          &quot;type&quot;: &quot;literal&quot;,
-          &quot;value&quot;: &quot;100000000&quot;,
-          &quot;datatype&quot;: &quot;http://www.w3.org/2001/XMLSchema#integer&quot;
-        },
-        &quot;year2&quot;: {
-          &quot;type&quot;: &quot;literal&quot;,
-          &quot;value&quot;: &quot;100000000&quot;,
-          &quot;datatype&quot;: &quot;http://www.w3.org/2001/XMLSchema#integer&quot;
-        }
-      },
-      {
-        &quot;proposal&quot;: {
-          &quot;type&quot;: &quot;uri&quot;,
-          &quot;value&quot;: &quot;https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/&quot;
-        },
-        &quot;title&quot;: {
-          &quot;type&quot;: &quot;literal&quot;,
-          &quot;value&quot;: &quot;重点地域から段階的に進める（試算案）&quot;,
-          &quot;datatype&quot;: &quot;http://www.w3.org/2001/XMLSchema#string&quot;
-        },
-        &quot;year1&quot;: {
-          &quot;type&quot;: &quot;literal&quot;,
-          &quot;value&quot;: &quot;50000000&quot;,
-          &quot;datatype&quot;: &quot;http://www.w3.org/2001/XMLSchema#integer&quot;
-        },
-        &quot;year2&quot;: {
-          &quot;type&quot;: &quot;literal&quot;,
-          &quot;value&quot;: &quot;150000000&quot;,
-          &quot;datatype&quot;: &quot;http://www.w3.org/2001/XMLSchema#integer&quot;
-        }
-      }
-    ]
-  }
-}</pre></section><section class="page-panel"><h2>三つ組の数</h2><pre style="white-space:pre-wrap">SELECT (COUNT(*) AS ?count) WHERE { ?s ?p ?o }</pre><pre style="white-space:pre-wrap">{
-  &quot;head&quot;: {
-    &quot;vars&quot;: [
-      &quot;count&quot;
-    ]
-  },
-  &quot;results&quot;: {
-    &quot;bindings&quot;: [
-      {
-        &quot;count&quot;: {
-          &quot;type&quot;: &quot;literal&quot;,
-          &quot;value&quot;: &quot;32&quot;,
-          &quot;datatype&quot;: &quot;http://www.w3.org/2001/XMLSchema#integer&quot;
-        }
-      }
-    ]
-  }
-}</pre></section><a href="sample.ttl">入力RDF</a> / <a href="compare.rq">比較クエリ</a> / <a href="count.rq">件数クエリ</a> / <a href="compare-results.json">事前結果JSON</a> / <a href="metadata.json">版・ハッシュ</a><p><a href="../sparql-notices.txt">検索ライブラリの第三者表示</a></p></main></html>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPARQLを試す｜Manifelator YOKOHAMA-SHIGI</title><link rel="stylesheet" href="./demo.css"></head><body>
+<header><a href="../#open-data">データ出力・再利用へ戻る</a></header><main>
+<h1>サンプルをSPARQLで検索</h1><p class="note">案A・実機評価前の候補版。架空の32三つ組をこのブラウザ内で検索します。利用者の下書き・共通台帳は検索しません。初回の実行時にエンジンを読み込みます。</p>
+<section><h2>クエリを編集して実行</h2><div class="actions"><button id="compare">原案と試算案</button><button id="count">三つ組を数える</button></div><label for="query">SELECTクエリ</label><textarea id="query" spellcheck="false" maxlength="65536"></textarea>
+<div class="actions"><button class="primary" id="run" disabled>ブラウザ内で実行</button><button id="cancel" disabled>中止</button><button id="release">エンジンを終了</button></div><p id="status" role="status" aria-live="polite">クエリ例を読み込み中</p><pre id="result" aria-label="検索結果">未実行</pre><p><a href="fallback/">案Bの事前計算結果を見る</a>（実行結果とは別表示）</p><p><a href="sample.ttl">入力RDF</a> / <a href="metadata.json">版・資材ハッシュ</a> / <a href="engine.LEGAL.txt">エンジンのライセンス表示</a></p></section>
+<details><summary>実機の起動時間・メモリーを計測</summary>
+<section><h2>端末と計測条件</h2><div class="grid"><label>端末・OS・ブラウザ<input id="device" placeholder="iPhone / iOS / Safari の各版"></label><label>回線・条件<input id="network" placeholder="Wi-Fi、速度、低電力モード等"></label><label>キャッシュ条件<select id="cache"><option value="unknown">未確認</option><option value="cold-operator-confirmed">消去済み（操作者確認）</option><option value="warm">キャッシュあり</option></select></label></div>
+<p>「起動を計測」は新しいWorkerを作り、ボタン操作から結果描画までを記録します。新しいWorkerだけではコールド試験になりません。初回条件は各回キャッシュを消去して確認してください。通常実行は既存Workerを再利用します。</p><div class="actions"><button id="startup">起動を計測</button><button id="export">計測JSONを保存</button></div><pre id="metrics">計測なし</pre><p>基準：コールド5回の中央値3秒以下・最大5秒以下。ウォーム10回の中央値0.5秒以下・最大1.5秒以下。実機・回線条件の異なる値は合算しません。</p></section>
+<section><h2>外部計測のメモリー値を記録</h2><p>Safariの総メモリーをページ内から自動取得したとは表示しません。MacのSafari Web Inspector等で、Workerを含む同一範囲を計測し、下に転記してください。計測器がなければ未検証です。</p>
+<div class="grid"><label>計測器・版<input id="instrument" placeholder="Safari Web Inspector / 版"></label><label>測定範囲<input id="scope" placeholder="ページ＋当該Worker（確認した範囲）"></label><label>時点<select id="phase"><option value="baseline">A起動前</option><option value="peak">初回起動ピーク</option><option value="result">初回結果後</option><option value="closed">終了後</option><option value="idle">終了30秒後（開閉サイクル）</option></select></label><label>サイクル番号<input id="cycle" type="number" min="0" max="100" value="0"></label><label>メモリー（MiB）<input id="memory" type="number" min="0" step="0.01"></label><label>外部証跡の名前・注記<input id="evidence" placeholder="スクリーンショット名等"></label></div><label class="check"><input id="worker-scope" type="checkbox">Workerを含む範囲であると計測器で確認した</label><button id="add-memory">メモリー値を記録</button><p id="memory-status" role="status"></p><pre id="memory-summary">未検証</pre><p>基準：起動前からピーク増分100MiB以下。10回開閉後、最終3回のアイドル中央値−初回3回の中央値20MiB以下、継続増加なし。自動合格にはしません。</p></section></details>
+<noscript>JavaScriptが必要です。<a href="fallback/">事前計算結果</a>は閲覧できます。</noscript><script type="module" src="./client.mjs"></script></main></body></html>

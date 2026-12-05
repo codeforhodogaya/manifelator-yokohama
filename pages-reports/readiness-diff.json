@@ -15,6 +15,6 @@
     "old-site-reference": -836
   },
   "baselineFiles": 1134,
-  "candidateFiles": 1184,
+  "candidateFiles": 1198,
   "unit": "file × kind; same original regex, not unresolved runtime failures"
 }

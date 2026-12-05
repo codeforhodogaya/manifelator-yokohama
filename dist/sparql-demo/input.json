@@ -1,0 +1,473 @@
+{
+  "tripleCount": 32,
+  "triples": [
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/"
+      },
+      {
+        "type": "uri",
+        "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/CreativeWork"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/name"
+      },
+      {
+        "type": "literal",
+        "value": "通学路の安全を考える学習用サンプル",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/description"
+      },
+      {
+        "type": "literal",
+        "value": "架空の提案。実在する予算事業は参照資料であり、費用の根拠・効果・行政の採用を示すものではありません。",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/license"
+      },
+      {
+        "type": "uri",
+        "value": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/hasPart"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/hasPart"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#editionCode"
+      },
+      {
+        "type": "literal",
+        "value": "YOKOHAMA-SHIGI",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#targetCouncilName"
+      },
+      {
+        "type": "literal",
+        "value": "横浜市議会",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+      },
+      {
+        "type": "uri",
+        "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/CreativeWork"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+      },
+      {
+        "type": "uri",
+        "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#PolicyProposal"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/name"
+      },
+      {
+        "type": "literal",
+        "value": "危険箇所を調べ、対策案を比較する（原案）",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/description"
+      },
+      {
+        "type": "literal",
+        "value": "保護者・学校・道路管理者で危険箇所を確認する。費用と優先地域は未確認。",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/citation"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/budget/yk26-f1c7c7ad4006ea/"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#status"
+      },
+      {
+        "type": "literal",
+        "value": "fictional_sample",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#year1Jpy"
+      },
+      {
+        "type": "literal",
+        "value": "100000000",
+        "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#year2Jpy"
+      },
+      {
+        "type": "literal",
+        "value": "100000000",
+        "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#startYear"
+      },
+      {
+        "type": "literal",
+        "value": "2027",
+        "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/license"
+      },
+      {
+        "type": "uri",
+        "value": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#editionCode"
+      },
+      {
+        "type": "literal",
+        "value": "YOKOHAMA-SHIGI",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#targetCouncilName"
+      },
+      {
+        "type": "literal",
+        "value": "横浜市議会",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/"
+      },
+      {
+        "type": "uri",
+        "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/CreativeWork"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/"
+      },
+      {
+        "type": "uri",
+        "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#TrialProposal"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/name"
+      },
+      {
+        "type": "literal",
+        "value": "重点地域から段階的に進める（試算案）",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/"
+      },
+      {
+        "type": "uri",
+        "value": "http://www.w3.org/ns/prov#wasRevisionOf"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/original/"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/description"
+      },
+      {
+        "type": "literal",
+        "value": "初年度の調査を踏まえて翌年度を厚くする、という架空の条件変更。事故減少効果は推計していません。",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#status"
+      },
+      {
+        "type": "literal",
+        "value": "fictional_sample",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#year1Jpy"
+      },
+      {
+        "type": "literal",
+        "value": "50000000",
+        "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#year2Jpy"
+      },
+      {
+        "type": "literal",
+        "value": "150000000",
+        "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#startYear"
+      },
+      {
+        "type": "literal",
+        "value": "2027",
+        "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/"
+      },
+      {
+        "type": "uri",
+        "value": "https://schema.org/license"
+      },
+      {
+        "type": "uri",
+        "value": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#editionCode"
+      },
+      {
+        "type": "literal",
+        "value": "YOKOHAMA-SHIGI",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    [
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/id/sample/road-safety/trial/"
+      },
+      {
+        "type": "uri",
+        "value": "https://codeforhodogaya.github.io/manifelator-yokohama/open-data/vocab/#targetCouncilName"
+      },
+      {
+        "type": "literal",
+        "value": "横浜市議会",
+        "datatype": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ]
+  ]
+}

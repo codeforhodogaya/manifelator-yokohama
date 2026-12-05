@@ -2446,3 +2446,51 @@ dialog::backdrop {
 @media(max-width:720px){.workflow-purposes{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-purposes .button:last-child{grid-column:1/-1}.workflow-cards{grid-template-columns:1fr}.workflow-output-panel>.button{width:100%}}
 @media print{.workflow-output,.workflow-back,.workflow-next{display:none!important}}
 .edition-context{display:inline-flex;flex-direction:column;gap:2px;min-width:0;line-height:1.35}.edition-context small{font-size:.7rem;letter-spacing:.02em;overflow-wrap:anywhere}.city-label{flex-wrap:wrap}.city-label #municipality-brand{overflow-wrap:anywhere;letter-spacing:.03em}
+
+/* TOP-ICON-MOBILE-REDESIGN: home-only task grid; shared routes stay unchanged. */
+.home-actions .home-tile { min-width:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:.5rem; text-align:center; white-space:normal; text-decoration:none; }
+.home-tile-icon { display:grid; place-items:center; width:2.5rem; height:2.5rem; flex:none; border-radius:.65rem; background:var(--blue-light); color:var(--blue); }
+.home-tile.primary .home-tile-icon { background:#ffffff24; color:white; }
+.home-tile-icon svg { display:block; width:1.75rem; height:1.75rem; flex:none; }
+.home-tile-label { display:block; max-width:100%; overflow-wrap:anywhere; line-height:1.45; }
+.home-actions .home-tile:nth-child(n+3) { min-height:6rem; font-size:1rem; }
+.home-secondary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; margin-top:1rem; }
+.home-secondary a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:.5rem; border-radius:.5rem; color:var(--blue); text-underline-offset:.2em; }
+@media screen and (max-width:767px) {
+  body[data-page="home"] .sidebar { padding:10px 16px 0; gap:4px 10px; }
+  body[data-page="home"] .brand { min-height:44px; }
+  body[data-page="home"] .city-label { gap:4px; }
+  body[data-page="home"] .city-label > span { display:block; font-size:.625rem; letter-spacing:0; }
+  body[data-page="home"] .version-tag { display:inline-flex; align-items:center; min-height:44px; padding:4px 6px; }
+  body[data-page="home"] #nav { display:block; padding-bottom:4px; }
+  body[data-page="home"] .main-nav { display:none; }
+  body[data-page="home"] .nav-more { margin:0; }
+  body[data-page="home"] .nav-more summary { min-height:44px; padding:8px 0; font-size:1rem; }
+  body[data-page="home"] .topbar { position:static; min-height:52px; height:auto; padding:4px 16px; }
+  body[data-page="home"] .breadcrumbs { display:none; }
+  body[data-page="home"] .top-actions { width:100%; justify-content:space-between; flex-wrap:nowrap; gap:12px; }
+  body[data-page="home"] .top-actions > .button { display:none; }
+  body[data-page="home"] .save-status { font-size:.875rem; }
+  body[data-page="home"] .workspace-notice { display:none; }
+  body[data-page="home"] .storage-location-note { padding:4px 16px; line-height:1.5; }
+  body[data-page="home"] .storage-location-note a { min-height:44px; padding:10px 4px; }
+  body[data-page="home"] main { padding:16px; }
+  body[data-page="home"] .home-start h1 { font-size:1.5rem; margin:0 0 4px; line-height:1.4; }
+  body[data-page="home"] .home-role { margin:0 0 12px; font-size:1rem; }
+  body[data-page="home"] .home-actions { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  body[data-page="home"] .home-actions .home-tile { width:100%; min-height:84px; height:auto; margin:0; padding:10px 6px; font-size:1rem; line-height:1.45; gap:6px; border-radius:12px; }
+  body[data-page="home"] .home-tile-icon { width:32px; height:32px; border-radius:8px; }
+  body[data-page="home"] .home-tile-icon svg { width:26px; height:26px; }
+  body[data-page="home"] .home-secondary { margin-top:8px; gap:12px; }
+  body[data-page="home"] .home-data-entry { margin:12px 0; padding:10px 12px; }
+  body[data-page="home"] .home-data-entry a { display:flex; align-items:center; min-height:48px; }
+}
+@media screen and (max-width:767px) {
+  body[data-page="home"] .city-label { flex-direction:column; align-items:flex-end; flex-wrap:nowrap; gap:0; }
+  body[data-page="home"] .brand small { display:none; }
+  body[data-page="home"] .brand-mark { flex-shrink:0; }
+  body[data-page="home"] .app-menu { margin-left:auto; }
+}
+@media screen and (max-width:767px) {
+  body[data-page="home"] .city-label > span { font-size:.75rem; }
+}

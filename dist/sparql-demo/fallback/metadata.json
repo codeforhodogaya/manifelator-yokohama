@@ -1,0 +1,15 @@
+{
+  "version": "0.35.1-static.1",
+  "mode": "B-precomputed-provisional",
+  "decisionDue": "2026-12-09",
+  "generatedOn": "2026-12-01",
+  "tripleCount": 32,
+  "engine": "@comunica/query-sparql-rdfjs@5.4.1",
+  "artifacts": {
+    "compare-results.json": "30d09322c81762f343b7b7406b28f67cc02fee81c03448b4b052c610e46ed992",
+    "compare.rq": "d19f01a5839e7d9c5af0c89767ed134e5fe95c47a11855f068f14438a5a60618",
+    "count-results.json": "d327875dea67981c52d3e16a73f1f924f584dd1ec3513d48fcc3525a5709bba7",
+    "count.rq": "34d123b9455b62b782ca26a2b7804e96e70e89d3f6f25881ecefaa32b48fdb6c",
+    "sample.ttl": "c15c4ef795aca2336bc48cd29c776cab67b968b70b7c3ee3753fffa362a1afcd"
+  }
+}

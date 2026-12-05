@@ -533,10 +533,11 @@
     if ($("#sns-reviewed")) $("#sns-reviewed").checked = false;
   }
   function entryPage() {
-    return `<section class="home-start"><h1>何をしますか？</h1><p class="home-role">横浜市議会議員・市議選候補者・政策作成者のための作業画面です。</p><div class="home-actions"><button type="button" class="button primary" data-nav="dashboard">${icon("plus",32)}政策をつくる</button><button type="button" class="button" data-action="resume-policies">${icon("edit",32)}編集を続ける</button><a class="guide-link" href="#requests" data-nav="requests">寄せられた意見を管理</a></div>${journey()}<a class="home-help" href="#help" data-nav="help">使い方を見る（動画・入門ガイド）</a></section>` +
+    const homeTile=(label,glyph,attributes,primary=false)=>`<button type="button" class="button home-tile${primary?' primary':''}" ${attributes}><span class="home-tile-icon">${icon(glyph,28)}</span><span class="home-tile-label">${label}</span></button>`;
+    return `<section class="home-start" aria-labelledby="home-title"><h1 id="home-title">何をしますか？</h1><p class="home-role">横浜市議会版・ブラウザに下書き保存</p><div class="home-actions" role="group" aria-label="主な機能">${homeTile("政策をつくる","plus",'data-nav="dashboard"',true)}${homeTile("編集を続ける","edit",'data-action="resume-policies"')}${homeTile("インポート","sources",'data-nav="document-import"')}${homeTile("修正案を試す","insights",'data-nav="simulations"')}${homeTile("出力・共有","download",'data-nav="manifest"')}${homeTile("使い方","info",'data-nav="help"')}</div><div class="home-secondary" aria-label="確認と記録"><a href="#insights" data-nav="insights">政策を見直す</a><a href="#requests" data-nav="requests">意見の記録</a></div></section>` +
       `<section class="home-data-entry"><a class="guide-link" href="#open-data" data-nav="open-data">保存せずに試す・公開データを使う</a></section>` +
       (state.policies.length ? `<section class="home-resume" aria-label="作成中の政策"><p>作成中の政策 <strong>${state.policies.length}件</strong></p><div><button type="button" class="text-button" data-action="resume-policies">編集を続ける</button><a href="#manifest" data-nav="manifest">出力を確認する</a></div></section>` : "") +
-      `<div class="home-storage"><details><summary>保存先・利用上の注意</summary><p>別の端末では自動で引き継がれません。大切な内容はバックアップしてください。</p><a href="#settings" data-nav="settings">バックアップ・引き継ぎ</a><p>保存・出力だけでは公開されません。共通地図・公約台帳への掲載は、申請内容の送信と運営確認が必要です。</p></details></div>`;
+      `<div class="home-storage"><details><summary>保存先・利用上の注意</summary><p>政策作成者向けの作業画面です。下書きはこのブラウザに保存され、別の端末には自動で引き継がれません。大切な内容はバックアップしてください。</p><a href="#settings" data-nav="settings">バックアップ・引き継ぎ</a><p>保存・出力だけではWeb公開されません。この静的版には共有台帳への送信機能はありません。</p></details></div>`;
   }
   function addLearningSample(ratio){
     if(state.policies.length>=200){toast("政策は200件までです。");return;}

@@ -16,8 +16,8 @@
   },
   {
     "path": "app.js",
-    "bytes": 263423,
-    "sha256": "325afa18349f74ac9cde82fc46840f29e3ccbadf234af16728179885389043c9"
+    "bytes": 263933,
+    "sha256": "4c07d2c2d00f47ecb4f8219db89a015296650afcaf8c69ad95cbe338620faf32"
   },
   {
     "path": "blocks.js",
@@ -247,7 +247,7 @@
   {
     "path": "open-data.js",
     "bytes": 35945,
-    "sha256": "2d9fce297a39d348a65d81503f510439d930063aaafe9c11f890eaa2f3016279"
+    "sha256": "dd074f75830f0bbb593a88fde53066f3ce54dc2580a8a55617c583ae1a36238d"
   },
   {
     "path": "open-data/catalog.jsonld",
@@ -4480,6 +4480,11 @@
     "sha256": "accbfcfedbb28edae8ecc1f94fcf9981211a98f581cfece302f8e8684c8d29d5"
   },
   {
+    "path": "sparql-demo/client.mjs",
+    "bytes": 6553,
+    "sha256": "af9ad9bdbbf42256969017ef94381dd09da5a355f4e09b65e33ffcff57905dbe"
+  },
+  {
     "path": "sparql-demo/compare-results.json",
     "bytes": 1554,
     "sha256": "30d09322c81762f343b7b7406b28f67cc02fee81c03448b4b052c610e46ed992"
@@ -4500,19 +4505,84 @@
     "sha256": "34d123b9455b62b782ca26a2b7804e96e70e89d3f6f25881ecefaa32b48fdb6c"
   },
   {
+    "path": "sparql-demo/demo.css",
+    "bytes": 1522,
+    "sha256": "0f5829164afc0903babf7ca4ee2525f1e1664a7b6790e5028b53a5373768baf4"
+  },
+  {
+    "path": "sparql-demo/engine.LEGAL.txt",
+    "bytes": 279407,
+    "sha256": "32c9546759cf5870b4f3613904763e83855727260968edae41a675d85c6f1b26"
+  },
+  {
+    "path": "sparql-demo/engine.mjs",
+    "bytes": 1790338,
+    "sha256": "c7967afc583bfcc64198104325051f394d9090d59babcd76e75564076248bfa5"
+  },
+  {
+    "path": "sparql-demo/fallback/compare-results.json",
+    "bytes": 1554,
+    "sha256": "30d09322c81762f343b7b7406b28f67cc02fee81c03448b4b052c610e46ed992"
+  },
+  {
+    "path": "sparql-demo/fallback/compare.rq",
+    "bytes": 271,
+    "sha256": "d19f01a5839e7d9c5af0c89767ed134e5fe95c47a11855f068f14438a5a60618"
+  },
+  {
+    "path": "sparql-demo/fallback/count-results.json",
+    "bytes": 261,
+    "sha256": "d327875dea67981c52d3e16a73f1f924f584dd1ec3513d48fcc3525a5709bba7"
+  },
+  {
+    "path": "sparql-demo/fallback/count.rq",
+    "bytes": 46,
+    "sha256": "34d123b9455b62b782ca26a2b7804e96e70e89d3f6f25881ecefaa32b48fdb6c"
+  },
+  {
+    "path": "sparql-demo/fallback/index.html",
+    "bytes": 4218,
+    "sha256": "0fcaeff191ba36411f662ad4791fcf511568ee2e940ad720e04b6deab2896410"
+  },
+  {
+    "path": "sparql-demo/fallback/metadata.json",
+    "bytes": 673,
+    "sha256": "bee4666e5b81bee0fbb40c79d47492ce9077caf9802b88cb38bbbc3509c7e698"
+  },
+  {
+    "path": "sparql-demo/fallback/sample.ttl",
+    "bytes": 6823,
+    "sha256": "c15c4ef795aca2336bc48cd29c776cab67b968b70b7c3ee3753fffa362a1afcd"
+  },
+  {
     "path": "sparql-demo/index.html",
-    "bytes": 4156,
-    "sha256": "95d79d69fcb37d8c1c6f376d7c087e5ebeb11158ef2598c95b05618860bc720a"
+    "bytes": 4576,
+    "sha256": "cbc3803631b51ae2e96443ce49bd72bf28232ab83c1f252a5f8d286324b3126b"
+  },
+  {
+    "path": "sparql-demo/input.json",
+    "bytes": 13740,
+    "sha256": "55de6fbb74f495b71531cdc922ca2a9d93f91ff735163c675c19e216bfc16fb1"
   },
   {
     "path": "sparql-demo/metadata.json",
-    "bytes": 673,
-    "sha256": "bee4666e5b81bee0fbb40c79d47492ce9077caf9802b88cb38bbbc3509c7e698"
+    "bytes": 1420,
+    "sha256": "eede3da6fd1d9a3bb26f9af9f136c7333a9fe5bcec3bebb2d49136c2bd88ae30"
+  },
+  {
+    "path": "sparql-demo/metrics.mjs",
+    "bytes": 1417,
+    "sha256": "5ab71c8e22711d88d508e5fdfed3f6febab670bd8ad363dc01c3d0a9d44e676a"
   },
   {
     "path": "sparql-demo/sample.ttl",
     "bytes": 6823,
     "sha256": "c15c4ef795aca2336bc48cd29c776cab67b968b70b7c3ee3753fffa362a1afcd"
+  },
+  {
+    "path": "sparql-demo/worker.mjs",
+    "bytes": 1006,
+    "sha256": "9fec010e9152ae033e6282f463317c9c46f6055c3fe8e03c0904bde83b537902"
   },
   {
     "path": "sparql-notices.txt",
@@ -4526,8 +4596,8 @@
   },
   {
     "path": "styles.css",
-    "bytes": 87285,
-    "sha256": "5ffd2345a10c69ee342d22cafae47b8e5146a7bf492a3ca41a759c17faf251b2"
+    "bytes": 91021,
+    "sha256": "4d9e7a4d62f09407256220a465ae4c05aae0754d9c3200fb60b55842b8f7faa5"
   },
   {
     "path": "vendor/import/cmaps/78-EUC-H.bcmap",
@@ -5642,7 +5712,7 @@
   {
     "path": "version.json",
     "bytes": 368,
-    "sha256": "a54b9c6f41a3b76ebe61a9db01d66b9e4bd7a6969f260dbb5de839ddc1eb546d"
+    "sha256": "b238762b2b7df3168eab8e707f7e5dd906cab70705cadaf22bdd3fb4de578e29"
   },
   {
     "path": "videos/backup.jpg",
