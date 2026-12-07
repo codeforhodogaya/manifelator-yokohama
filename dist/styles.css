@@ -57,7 +57,7 @@
 .import-hub summary,.import-candidate summary { cursor:pointer; padding:12px 0; min-height:44px; }
 .import-hub [hidden] { display:none!important; }
 .sidebar .main-nav { grid-template-columns:repeat(5,minmax(0,1fr)); }
-.sidebar .main-nav a { min-width:44px; overflow-wrap:anywhere; }
+.sidebar .main-nav a { min-width:44px; word-break:keep-all; overflow-wrap:normal; }
 @media(min-width:1101px) { .sidebar .main-nav { grid-template-columns:repeat(2,minmax(0,1fr)); } .sidebar .main-nav a:last-child { grid-column:1/-1; } }
 .import-advanced { margin-top:20px; border-top:1px solid var(--line); }
 @media(max-width:700px) { .import-source-picker { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .import-source-card { min-height:116px; padding:12px; } .import-source-card[aria-pressed=true] { padding:11px; } .import-confirm-bar { bottom:6px; padding:12px; } .import-confirm-bar .button { width:100%; margin-bottom:8px; } }
@@ -2452,7 +2452,7 @@ dialog::backdrop {
 .home-tile-icon { display:grid; place-items:center; width:2.5rem; height:2.5rem; flex:none; border-radius:.65rem; background:var(--blue-light); color:var(--blue); }
 .home-tile.primary .home-tile-icon { background:#ffffff24; color:white; }
 .home-tile-icon svg { display:block; width:1.75rem; height:1.75rem; flex:none; }
-.home-tile-label { display:block; max-width:100%; overflow-wrap:anywhere; line-height:1.45; }
+.home-tile-label { display:block; max-width:100%; word-break:keep-all; overflow-wrap:normal; line-height:1.45; }
 .home-actions .home-tile:nth-child(n+3) { min-height:6rem; font-size:1rem; }
 .home-secondary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; margin-top:1rem; }
 .home-secondary a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:.5rem; border-radius:.5rem; color:var(--blue); text-underline-offset:.2em; }
@@ -2494,3 +2494,24 @@ dialog::backdrop {
 @media screen and (max-width:767px) {
   body[data-page="home"] .city-label > span { font-size:.75rem; }
 }
+
+/* IMPORT-ICON-LABEL: preserve readable labels instead of splitting Japanese words. */
+@media screen and (max-width:680px) {
+  .sidebar .main-nav { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+/* USAGE-TEST-FIXES: explicit fiscal scope and accessible optional author metadata. */
+.accounting-choice { padding:12px; background:var(--blue-light); border-radius:10px; }
+.accounting-choice select,.term-distribution input { width:100%; max-width:100%; min-width:0; }
+.term-distribution { display:grid; gap:8px; margin:0 0 16px; }
+.term-distribution .button { min-height:44px; justify-self:start; }
+.missing-count { display:inline-block; border-radius:8px; padding:2px 6px; background:var(--blue-light); color:var(--ink); font-size:.875rem; overflow-wrap:anywhere; }
+.missing-policy-fields { padding-left:1.5rem; overflow-wrap:anywhere; }
+#deadline-error { margin:4px 0 12px; }
+.term-year-summary { margin:16px 0; }
+.term-year-summary h2 { font-size:1.1rem; }
+.term-year-summary dl { margin:0; }
+.term-year-summary dl>div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; padding:6px 0; border-bottom:1px solid var(--line); }
+.term-year-summary dd { margin:0; overflow-wrap:anywhere; }
+.single-year-note { font-size:.9375rem; }
+@media(max-width:430px){ .editor-details>summary { display:flex; flex-wrap:wrap; gap:4px; } .term-distribution .button{width:100%;} }

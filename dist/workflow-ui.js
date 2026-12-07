@@ -40,7 +40,7 @@ function enhance(main,{route,policies,onScope}){
  if(route==='manifest')output(main,policies,onScope);
  if(route==='dashboard'){
   const add=main.querySelector('.policy-add-options');
-  if(add){add.insertAdjacentHTML('beforeend',card('資料','インポート','ウェブ・SNS・チラシ・原稿を、確認して政策へ。',link('document-import','インポート')));}
+  if(add){add.insertAdjacentHTML('beforeend',card('資料','インポート','ウェブ・SNS・チラシ・原稿を、確認して政策へ。',link('document-import','取り込み')));}
   const shortcuts=main.querySelector('.dashboard-shortcuts');shortcuts?.querySelectorAll('[data-nav="document-import"],[data-nav="sns"],[data-nav="manifest"]').forEach(n=>n.remove());
   const out=document.createElement('div');out.className='workflow-next';out.innerHTML=link('insights','政策を見直す')+link('manifest','出力・共有へ');main.querySelector('.policy-add-panel')?.after(out);
  }

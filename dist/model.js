@@ -179,6 +179,7 @@
       name: "",
       title: "名前未設定のマニフェスト",
       vision: "",
+      electionName: "", electoralDistrict: "", affiliation: "",
       startYear: municipality.defaultStartYear,
     },
     license: "private",
@@ -474,6 +475,28 @@
       risk: !!p.risks.trim(),
     };
   }
+  function validDeadline(value) {
+    if(value === "") return true;
+    if(typeof value !== 'string' || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value) || value.startsWith('0000')) return false;
+    const d=new Date(value+'T00:00:00Z');
+    return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10)===value;
+  }
+  function allocateTermTotal(total) {
+    if(!Number.isSafeInteger(total)||total<0||total>MAX*4)throw Error('任期総額は0〜4兆円の整数（円単位）で入力してください。');
+    return Array.from({length:4},(_,i)=>Math.floor(total/4)+(i<total%4?1:0));
+  }
+  function missingPolicyFields(p,catalog) {
+    const checks=policyChecks(p,catalog),meta=[],budget=[],outcomes=[],basic=[];
+    if(!p.rationale.trim())basic.push('目的・解決したい課題');
+    if(!p.area.trim())meta.push('対象地域');if(!p.target.trim())meta.push('対象者');
+    if(!checks.cost)budget.push('事業費（積算）');
+    if(!checks.funding)budget.push('追加財源の割り当て・根拠');
+    if(!p.kpi.trim())outcomes.push('成果指標・確認方法');
+    if(!p.deadline || !validDeadline(p.deadline))outcomes.push('成果を確認する期限');
+    if(!checks.authority)outcomes.push('実施に必要な権限・手続');
+    if(!checks.risk)outcomes.push('前提条件・リスク・任期後の負担');
+    return {meta,budget,outcomes,basic,important:[...basic,...budget,...outcomes]};
+  }
   function validateImport(input, catalog, hash) {
     if(input?.applicationEdition?.code && input.applicationEdition.code!==municipality.editionCode)throw Error('対象議会の版が異なります。'+municipality.editionCode+'のバックアップを選んでください。');
     const fail = (m) => {
@@ -512,6 +535,9 @@
       name: text(src.profile?.name, 100),
       title: "",
       vision: text(src.profile?.vision, 5000),
+      electionName: text(src.profile?.electionName ?? "", 200),
+      electoralDistrict: text(src.profile?.electoralDistrict ?? "", 200),
+      affiliation: text(src.profile?.affiliation ?? "", 200),
       startYear: integer(src.profile?.startYear, 2026, 2100),
     };
     s.profile.title = manifestTitle(s.profile);
@@ -746,6 +772,7 @@
     money,
     compact,
     validatePolicy,
+    validDeadline, allocateTermTotal, missingPolicyFields,
     policyChecks,
     validateImport,
     csvCell,

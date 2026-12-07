@@ -5,7 +5,7 @@
   "sourceVersion": "0.35.0",
   "sourceCommit": "fc424b9dcd6b245617e7164d8cf8dc52b6965fdb",
   "releaseReady": true,
-  "releasedOn": "2026-12-06",
+  "releasedOn": "2026-12-07",
   "acceptanceComplete": false,
   "postPublicationAcceptance": [
     "physicalDevices",
