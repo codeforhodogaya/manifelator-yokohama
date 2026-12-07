@@ -1523,7 +1523,7 @@
     content.querySelector('.editor-simple-hint').after(reference);
     window.ManifelatorBlocks?.mount($("#policy-form"));
     const blocks=content.querySelector('.policy-blocks');if(blocks)content.querySelector('.editor-simple-hint').before(blocks);
-    if(window.ManifelatorPolicyMap){const geoHost=document.createElement("div");geoHost.id="policy-geo-editor";content.querySelector("#editor-meta").before(geoHost);disposeGeoEditor=window.ManifelatorPolicyMap.mountEditor(geoHost,p.geography,{knownPlaces:state.policies.flatMap(p=>window.ManifelatorGeography.clean(p.geography).places),onChange:(geo,shown)=>{editing.geography=geo;editing.mapInManifest=shown;editorDirty=true;$("#policy-form").dispatchEvent(new Event("input",{bubbles:true}));}});disposeGeoEditor.setMapInManifest(p.mapInManifest);}
+    if(window.ManifelatorPolicyMap){const geoHost=document.createElement("div");geoHost.id="policy-geo-editor";content.querySelector("#editor-meta").before(geoHost);const popHost=document.createElement("div");popHost.id="policy-population";geoHost.after(popHost);const renderPop=()=>{const P=window.ManifelatorPopulation;if(!P){popHost.innerHTML="";return;}let s=null;try{s=P.summary(window.ManifelatorGeography.clean(editing.geography));}catch{s=null;}if(!s){popHost.innerHTML="";return;}const f=n=>n.toLocaleString("ja-JP");popHost.innerHTML=`<p class="tiny">対象地域の人口（横浜市オープンデータ「年齢（各歳）、行政区、男女別人口」${P.source.year}年・CC BY）：${s.areas.join("・")} 総人口 ${f(s.total)}人／0〜14歳 ${f(s.age0_14)}人／65歳以上 ${f(s.age65plus)}人 <a href="${P.source.datasetUrl}" target="_blank" rel="noopener">出典データセット</a></p>`;};disposeGeoEditor=window.ManifelatorPolicyMap.mountEditor(geoHost,p.geography,{knownPlaces:state.policies.flatMap(p=>window.ManifelatorGeography.clean(p.geography).places),onChange:(geo,shown)=>{editing.geography=geo;editing.mapInManifest=shown;editorDirty=true;renderPop();$("#policy-form").dispatchEvent(new Event("input",{bubbles:true}));}});disposeGeoEditor.setMapInManifest(p.mapInManifest);renderPop();}
     editorDirty=false;
     prepareMoneyInputs();
     if (!editor.open) editor.showModal();
@@ -1885,6 +1885,9 @@
         "@type": "Person",
         name: state.profile.name || "作成者未設定",
       },
+      ...(state.profile.electionName ? { "mf:electionName": state.profile.electionName } : {}),
+      ...(state.profile.electoralDistrict ? { "mf:electoralDistrict": state.profile.electoralDistrict } : {}),
+      ...(state.profile.affiliation ? { "mf:affiliation": state.profile.affiliation } : {}),
       dateModified: state.updatedAt,
       creativeWorkStatus: "Draft; identity not verified",
       ...(license.url ? { license: license.url } : {}),
