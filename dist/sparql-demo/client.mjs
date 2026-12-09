@@ -44,7 +44,7 @@ $('compare').onclick=()=>{$('query').value=queries.compare||'';};$('count').oncl
 $('add-memory').onclick=()=>{
   const text=$('memory').value,miB=Number(text),instrument=$('instrument').value.trim(),scope=$('scope').value.trim(),evidence=$('evidence').value.trim();
   if(!text||!Number.isFinite(miB)||miB<0||!instrument||!scope||!evidence){$('memory-status').textContent='計測器・測定範囲・MiB・証跡を入力してください。未取得値を0として扱わないでください。';return;}
-  saved.memory.push({at:new Date().toISOString(),...context(),instrument,scope,evidence,miB,includesWorker:$('worker-scope').checked,phase:$('phase').value,cycle:Number($('cycle').value),source:'operator-transcribed-external-measurement'});persist();$('memory-status').textContent='記録しました。合格判定は実機採否時に行います。';
+  saved.memory.push({at:new Date().toISOString(),...context(),instrument,scope,evidence,miB,includesWorker:$('worker-scope').checked,phase:$('phase').value,cycle:Number($('cycle').value),source:'operator-transcribed-external-measurement'});persist();$('memory-status').textContent='記録しました。合格判定は実機の計測結果を確認して行います。';
 };
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state(),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='manifelator-sparql-a-measurements.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 addEventListener('pagehide',()=>{if(active)fail('ページを閉じたため中止しました。','cancelled');else terminate();});
